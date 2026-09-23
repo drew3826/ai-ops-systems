@@ -1,0 +1,26 @@
+{
+ "id": "studio-white",
+ "name": "Studio White",
+ "category": "general talking-head (organic reels + ads, any niche)",
+ "format": "9:16 1080x1920 30fps",
+ "master": "an agency ad built 2026-10-19 (storyboard v1 pending approval); template/ = build.py + pipeline.py",
+ "source": "IG reference reel (creator tutorial 'talking heads part 2'), screen recording 2026-10-18; frames in reference/",
+ "captions": {
+  "hook": "1 word at a time, top (cap top y≈180), Inter Tight 800 ~184px, white, 1–2 key words neon lemon #EEFF1F, soft drop shadow, hard cut + 2f scale 1.06→1",
+  "body": "1 (sometimes 2) words, chest y≈960–1060 from face track, Inter 500 ~78px white, soft shadow, hard cuts, no karaoke",
+  "maxGapSec": 0.25
+ },
+ "hooks": ["top hook words", "glow caps headline inside card, built word by word with blur-in", "white-page black title + italic typed subline", "list header over example card", "icon pop on white"],
+ "layouts": ["full frame speaker (punch-ins 1.0/1.12 cut-to-cut)", "white page + framed card 78–84% width", "from-this (card) → to-this (full) demo", "same-creator montage cutaways 0.5–1.2s (other B-roll: card only)"],
+ "transitions": ["hard cut default", "whip blur 4–6f", "hand-swipe wipe", "blur push on opening word", "cut to white + 2f flash + card settle", "3-frame stutter (max 1)", "loop ending back into hook (organic; ask for ads)"],
+ "pacing": {"avgShotSec": 1.45, "hookShotSec": 1.0, "layoutChangeEverySec": "5–8"},
+ "audio": {
+  "music": "upbeat light pop/indie bed, 12–15 dB under voice, extra 3 dB duck under dense talk",
+  "sfxRule": "SFX on intro text, overlays, transitions (if needed), visual examples; vary textures",
+  "sfx": {"hookWord": "tick/click (first or key words only)", "whip": "whoosh-deep / whoosh-cine", "pageIn": "impact-low / boom-low", "title": "drum-hit / stamp", "typedSub": "typing", "iconPop": "pop", "glowHeadline": "key + impact-low on last word"},
+  "banned": ["chime", "ding", "shimmer", "sparkle", "airy whoosh (whoosh-soft, whoosh-long, whoosh-1/2)"],
+  "loudness": "-14 LUFS, TP -1.5"
+ },
+ "grade": "none (footage as shot) unless Drew approves a before/after",
+ "rules": ["no graphics over faces", "full-frame cutaways only when the speaker is in them; else card/split", "caption backing plate when background is bright", "real footage first, AI ≤1 per ad inside a card"]
+}

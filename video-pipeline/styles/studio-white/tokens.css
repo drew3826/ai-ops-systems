@@ -1,0 +1,27 @@
+/* Studio White — tokens (from reference reel, 2026-10-19). Brand-neutral: a client may swap --key only. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@800&display=swap");
+:root {
+  --page: #ffffff;            /* white pages */
+  --ink: #0d0d0f;             /* titles on white */
+  --ink-soft: #3a3a40;        /* italic sublines */
+  --hook: #ffffff;            /* hook + body words on footage */
+  --key: #eeff1f;             /* neon lemon hook key words */
+  --glow: rgba(255,255,255,.85);
+
+  --font-display: "Inter Tight", "SF Pro Display", "Helvetica Neue", sans-serif;  /* 800 */
+  --font-body: "Inter", "SF Pro Text", sans-serif;                                /* 500 / 400 italic */
+
+  --hook-size: 184px;  --hook-track: -0.035em;  --hook-top: 180px;
+  --body-size: 78px;   --body-track: -0.02em;   /* y from face track: chin + 120–220 */
+  --title-size: 140px; --title-track: -0.045em;
+  --glow-size: 120px;
+  --sub-size: 44px;
+
+  --shadow-word: 0 6px 24px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.5);
+  --shadow-glow: 0 0 18px rgba(255,255,255,.85), 0 0 48px rgba(255,255,255,.45);
+  --shadow-card: 0 20px 60px rgba(0,0,0,.08);
+  --shadow-icon: 0 18px 40px rgba(0,0,0,.25);
+
+  --card-w: 81%;   --card-radius: 4px;  --card-top-titled: 250px;  --card-top: 110px;
+  --safe-x: 90px;
+}
