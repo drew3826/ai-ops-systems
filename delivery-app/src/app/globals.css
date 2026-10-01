@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --brick: #91483f;
+  --brick-dk: #763a33;
+  --cream: #fbf2ec;
+  --cream-dk: #f3e3d8;
+  --ink: #2a1f1c;
+  --muted: #7a6660;
+  --line: #ead9ce;
+  --card: #ffffff;
+  --ok: #2f7d4f;
+  --warn: #b7791f;
+  --bad: #b23a2e;
+}
+
+@theme inline {
+  --color-brick: var(--brick);
+  --color-brick-dk: var(--brick-dk);
+  --color-cream: var(--cream);
+  --color-cream-dk: var(--cream-dk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-montserrat);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] > summary .chev { transform: rotate(90deg); }
