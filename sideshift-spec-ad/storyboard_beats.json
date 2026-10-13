@@ -1,0 +1,29 @@
+{
+ "title": "SideShift — The Pitch Changed Hands (90s hero)",
+ "needs": [
+  "S17: @handles for the agency's own creators and the lead creator, if you want handles instead of the 'agency creator' labels. SideShift creators are labelled by niche from SideShift's own showcase.",
+  "S12: a 10 s voice memo of the lead creator humming the jingle (melody file: audio/jingle/melody.mid) would replace the stand-in hum.",
+  "Consent: OK from the 4 agency creators to appear in a SideShift spec ad (spec §8).",
+  "Before any paid use: SideShift's approval (their logo, claims and showcase creators are used)."
+ ],
+ "beats": [
+  {"id": "S01", "start": 0.0, "end": 6.0, "visual": "1898. Cold open mid-crowd: a medicine-show pitchman on a crate (wide), real 1903 street-market cutaways, then a straw-boater salesman hoisting a bar of soap to the crowd. 4:3 rounded print, sepia, 16 fps gate weave, scratches.", "piece": "HeyGen period shots + Library of Congress 'Move On' (1903) / fish market (1903)", "sound": "crowd, projector, jingle on barrel organ", "generated": "pitchman shots (HeyGen)"},
+  {"id": "S02", "start": 6.0, "end": 10.0, "visual": "1932. A radio-speaker grille irises open on a real announcer at a ribbon mic; home-radio cutaway. B&W, halation, walnut cabinet ring.", "piece": "Prelinger / archive.org public-domain film", "sound": "tube radio warm-up → big-band jingle through an AM band-pass"},
+  {"id": "S03", "start": 10.0, "end": 14.0, "visual": "1955. TV switches on: a live-commercial host raises the product to camera; a real 1957 couple watching TV; she holds it up again (match cut into 1966).", "piece": "CRT set with bulged glass, scan lines", "sound": "organ + 'ooh' choir jingle, TV speaker EQ", "generated": "host shots (HeyGen)"},
+  {"id": "S04", "start": 14.0, "end": 18.0, "visual": "1966. Smoky boardroom: the ad man lifts the layout board (gesture match). Faded Kodachrome.", "sound": "lounge-vibes jingle", "generated": "HeyGen"},
+  {"id": "S05", "start": 18.0, "end": 22.0, "visual": "1978. Feathered hair, soft-focus bloom, the jar rises to her cheek.", "sound": "strings + Rhodes jingle, tape warmth", "generated": "HeyGen"},
+  {"id": "S06", "start": 22.0, "end": 26.0, "visual": "1994. Infomercial host thrusts the gadget at the lens; flashing CALL NOW 1-800-555-0199; VHS PLAY + date; the frame rushes the lens and we push through the screen.", "sound": "synth-brass + drum machine jingle, VHS glitch", "generated": "HeyGen"},
+  {"id": "S07", "start": 26.0, "end": 30.0, "visual": "2003. Pull out of a beige CRT: a dozen fictional pop-ups explode, the cursor closes them, grabs the last product and drags it off frame-right.", "piece": "All UI built (fictional copy)", "sound": "dial-up, pop-up dings, frantic clicks, desktop-MIDI jingle"},
+  {"id": "S08", "start": 30.0, "end": 34.0, "visual": "2007. Tiny 320×240 web player, real low-res crunch: a teen lifts a bottle right up to the webcam.", "sound": "acoustic guitar jingle through a laptop mic", "generated": "HeyGen"},
+  {"id": "S09", "start": 34.0, "end": 36.0, "visual": "2012. Square flat lay, faded vintage filter, shutter flash; a hand lifts the bottle.", "sound": "shutter, glockenspiel + ukulele jingle", "generated": "HeyGen"},
+  {"id": "S10", "start": 36.0, "end": 40.0, "visual": "2016. Glossy ring-light read in 16:9; the frame turns 90° like a phone going vertical.", "sound": "over-produced pop jingle", "generated": "HeyGen"},
+  {"id": "S11", "start": 40.0, "end": 46.0, "visual": "The feed. The turned frame lands as a sponsored post; a thumb flicks the 2016, 1978 and 1994 ads away; the feed settles on the lead creator, who says a real 'Hey.'", "piece": "Generic feed UI (no real app branding)", "sound": "swipe 1 tape-stops the music; the lead creator's own 'Hey.'"},
+  {"id": "S12", "start": 46.0, "end": 51.0, "visual": "Now. Full-screen 9:16 snap. The lead creator, real and ungraded: mic raised to the lens, a laugh, another real moment.", "piece": "the agency's own raw creator clips (picture only)", "sound": "the jingle as a human hum"},
+  {"id": "S13", "start": 51.0, "end": 57.0, "visual": "One face → hundreds: the lead creator's tile splits 2 → 4 → 9 → 16 → 36. Every face is a real creator; the outer ring at 36 is abstract SideShift-blue blocks (no fake faces).", "piece": "Real SideShift showcase creators + the agency's creators", "sound": "hum continues, real creator voices layer in, soft tile pops"},
+  {"id": "S14", "start": 57.0, "end": 64.0, "visual": "Three white phones, three feeds; each thumb stops on a different creator.", "sound": "narrator"},
+  {"id": "S15", "start": 64.0, "end": 69.0, "visual": "The hard part: a 400-row creator spreadsheet scrolls, DMs / 'where's my payment??' emails / contract PDFs pile up faster and faster; unread badge climbs to 99+; screen shakes.", "piece": "Fictional names and data", "sound": "notification pile-up, no music"},
+  {"id": "S16", "start": 69.0, "end": 79.0, "visual": "Calm Sky Blue. SideShift: brief from your site → Post campaign → creators fly into the applicants list → Approved → posts go live with 'Tracked' tags → performance panel → six 'Paid' rows. Step line: Post → Apply → Track → Paid.", "piece": "Rebuilt from sideshift.app (only features shown on the site)", "sound": "clean minimal beat enters"},
+  {"id": "S17", "start": 79.0, "end": 84.5, "visual": "The wall returns, slower, labelled; 'Every creator here is real.' Stat card: 1M+ creators · 3,000+ brands.", "piece": "Claims from SideShift's brand guide (1M+ creators) and homepage (3,000+ brands)", "sound": "beat holds"},
+  {"id": "S18", "start": 84.5, "end": 90.0, "visual": "The lead creator raises the mic to the lens, we push into it, a Sky Blue iris opens on the SideShift lockup + 'Launch your first campaign'.", "sound": "last hummed note, sub hit on the logo"}
+ ]
+}

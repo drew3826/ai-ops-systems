@@ -1,0 +1,31 @@
+[
+ {"id": "66-exec-a", "era": "1966", "ar": "16:9",
+  "prompt": "A smoky 1966 advertising agency boardroom. A confident ad executive in a slim dark suit and thin tie stands at the head of a long wooden table and lifts a large hand-painted print advertisement board up toward the camera with both hands, holding it at chest height just right of centre, smiling like he is closing the deal. The board shows only a painted illustration of a smiling woman and a plain white jar, no words. Men in suits sit along the table, smoke curling under the hanging lamps. Medium shot from the far end of the table, slow push-in."},
+ {"id": "66-exec-b", "era": "1966", "ar": "16:9",
+  "prompt": "1966 Manhattan advertising agency pitch meeting. A slick advertising man with slicked-back hair, white shirt and narrow tie turns from a table of clients and raises a mounted ad layout board up toward the camera, holding it at chest height to the right of frame centre, eyebrows raised. The layout shows a simple painted illustration of a product jar and no lettering. Wood panelling, venetian blinds, ashtrays, cigarette smoke in the air. Medium close shot."},
+
+ {"id": "78-glam-a", "era": "1978", "ar": "16:9",
+  "prompt": "A glamorous woman in 1978 with big feathered hair and a silk blouse in soft-focus close-up slowly turns her face toward the camera and lifts a small elegant glass jar of face cream up beside her cheek, holding it at cheek height to the right of her face, with a slow knowing smile. Warm golden backlight, haze, bloom on the highlights, a gentle slow push-in. The jar is plain frosted glass with a gold lid and no label."},
+ {"id": "78-glam-b", "era": "1978", "ar": "16:9",
+  "prompt": "1978 television beauty commercial: a woman with voluminous feathered blonde hair and gold hoop earrings lies back on satin pillows, then rises slightly and lifts a plain amber glass perfume bottle up to her cheek toward the camera, eyes half closed, a sultry smile. Soft-focus diffusion, warm orange and gold light, glowing highlights, slow dreamy camera move. The bottle has no label."},
+
+ {"id": "94-info-a", "era": "1994", "ar": "16:9",
+  "prompt": "A 1994 late-night infomercial set: an over-excited male host in a loud geometric patterned shirt stands behind a bright kitchen counter and thrusts a shiny chrome all-in-one kitchen gadget straight at the camera with one hand, arm fully extended, mouth wide open mid-shout, eyebrows up. Flat bright studio lighting, a fake kitchen backdrop with a fruit bowl, saturated colours. Medium shot, he leans into the lens. The gadget has no logo."},
+ {"id": "94-info-b", "era": "1994", "ar": "16:9",
+  "prompt": "1994 TV shopping infomercial: an enthusiastic presenter with a mullet, a teal and purple windbreaker-style shirt and a big grin holds up a plain white spray bottle, then pushes it toward the camera with both hands, nodding hard, pointing at it. Bright flat studio lights, a studio audience blurred in the background, saturated 90s colours. Medium shot. The bottle has no label."},
+
+ {"id": "07-webcam-a", "era": "2007", "ar": "16:9",
+  "prompt": "A 2007 webcam video: a teenage girl in a grey hoodie sits on her bed in a dim bedroom lit by one lamp, very close to the laptop webcam. She awkwardly lifts a small plain tube of lip balm up into frame and holds it right next to the lens at chest height on the right side of the frame, looking at it then back at the camera with a shy sincere smile. Posters out of focus behind her, fairy lights. Static webcam framing, slightly off-centre. The tube has no label."},
+ {"id": "07-webcam-b", "era": "2007", "ar": "16:9",
+  "prompt": "2007 bedroom vlog filmed on a laptop webcam: a young man with side-swept emo bangs and a band t-shirt leans close to the webcam, slightly nervous, and lifts a plain white bottle of face wash up into frame, holding it near the lens on the right side, nodding sincerely. Messy bedroom, desk lamp, warm dim light, static framing a little too close. The bottle has no label."},
+
+ {"id": "12-flatlay-a", "era": "2012", "ar": "16:9",
+  "prompt": "A perfectly styled overhead flat lay on a white marble table: a latte with foam art, a small succulent in a white pot, tortoiseshell sunglasses, a leather notebook and a small plain white skincare jar in the middle. Top-down camera, very slow push-in. After two seconds a woman's hand with a delicate gold ring enters from the bottom and lifts the white jar up toward the camera. Bright natural window light. No text, no labels."},
+ {"id": "12-flatlay-b", "era": "2012", "ar": "16:9",
+  "prompt": "Overhead top-down shot of a curated 2012 Instagram-style flat lay on a pale wooden desk: an iced coffee in a mason jar, a tiny cactus, round sunglasses, a film camera and a plain glass bottle of body oil with no label in the centre. Slow drift. A hand with mint nail polish reaches in from the bottom and lifts the bottle straight up toward the lens. Soft natural daylight, faded warm tones."},
+
+ {"id": "16-ring-a", "era": "2016", "ar": "16:9",
+  "prompt": "A polished 2016 beauty influencer with long glossy waves, perfect makeup and a white sweater sits in front of a ring light in a bright pastel bedroom studio. She smiles a big rehearsed smile, tilts her head, and lifts a small plain pink serum bottle with a dropper up toward the camera, holding it at chest height just right of centre, showing it off like a sponsor read. Circular ring-light catchlights in her eyes, fairy lights and a vanity mirror softly blurred behind her. Medium close shot, locked off. The bottle has no label."},
+ {"id": "16-ring-b", "era": "2016", "ar": "16:9",
+  "prompt": "2016 YouTube beauty guru video: a young man with a perfect fade haircut and a crisp white tee sits at a vanity in front of a ring light, flashes a camera-ready smile and raises a plain white jar of moisturiser toward the lens, holding it at chest height right of centre and tapping the lid. Glossy saturated colour, ring-light catchlights, pink neon sign out of focus with no readable text, shallow depth of field. Locked-off medium close shot. The jar has no label."}
+]
