@@ -1,0 +1,74 @@
+{
+  "description": "Route one client/Drew/QA note on a video edit to the right agent tier",
+  "model": "jev-1.13.0",
+  "state_hint": "One note as text. Optionally JSON {note, client, ad, style} for context. Send one note per call; split multi-request notes first.",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Which worker should handle the change requested in `note`? Judge only what the note asks to change.",
+      "criteria": {
+        "video-ops": {
+          "what": "Purely mechanical work with no visual judgement: re-export or re-encode, change resolution/aspect/format, loudness or volume level numbers, trim the start/end at a given time, rename or deliver files, rerun a render or script.",
+          "not_for": "Anything that changes how a caption, graphic, overlay or cut looks or is timed relative to speech.",
+          "examples": [
+            "Export a 1:1 version too",
+            "Make it -14 LUFS",
+            "Cut the last 2 seconds",
+            "Send the files with the new naming"
+          ]
+        },
+        "video-fixer": {
+          "what": "A small targeted fix to the existing edit: fix a caption word, spelling or line break; retime a beat or caption; move, resize or nudge an existing overlay; swap one B-roll clip or asset for another; adjust a punch-in or zoom; remove a filler word or a pause; change music volume under the voice.",
+          "not_for": "New graphics, new cards, new animation styles, or a redesign of how something looks.",
+          "examples": [
+            "Caption at 0:04 says there, should be their",
+            "Move the logo up a bit",
+            "Swap the kitchen shot for the one with the dog",
+            "Tighten the pause after the hook"
+          ]
+        },
+        "video-builder": {
+          "what": "Creative or design work: new graphics, cards, overlays or animations; a new hook card or end card; change the caption style or font; redesign a section; change the overall look, pacing feel or layout.",
+          "not_for": "Small corrections to things that already exist.",
+          "examples": [
+            "Add a price card when she mentions $297",
+            "The captions feel boring, make them pop more",
+            "Redo the intro with a split screen",
+            "Make it feel more premium"
+          ]
+        },
+        "ask_drew": {
+          "what": "The note can't be acted on without a human decision or new material: it is unclear or contradictory, needs a reshoot or footage/assets we don't have, changes a claim, price, offer or compliance wording, or disputes the brief.",
+          "not_for": "Clear requests any worker could carry out with what we already have.",
+          "examples": [
+            "Can we say results guaranteed?",
+            "Use the other take she filmed last week",
+            "Not sure about this one, thoughts?"
+          ]
+        }
+      }
+    },
+    "asks_for_change": {
+      "type": "noul",
+      "instructions": "`note` asks for at least one change to the video (not just approval, praise or a question)."
+    },
+    "needs_new_graphics": {
+      "type": "noul",
+      "instructions": "Carrying out `note` requires creating a new graphic, card, overlay or animation, or redesigning an existing one."
+    },
+    "touches_claims": {
+      "type": "noul",
+      "instructions": "`note` adds or changes a claim, price, offer, guarantee, result, disclaimer or other compliance-sensitive wording."
+    }
+  },
+  "thresholds": {
+    "route": {
+      "min_confidence": 0.9
+    },
+    "touches_claims": {
+      "yes": 0.5,
+      "no": 0.15
+    }
+  },
+  "calibration": "2026-10-21 on 119 real past notes: route 69% overall, 92% right at confidence>=0.9 (30% of notes; the rest go to the main session). Main confusion: builder vs fixer. touches_claims 96% right; asks_for_change 95%; needs_new_graphics 73% (advisory only)."
+}

@@ -1,0 +1,53 @@
+{
+ "description": "Does a short passage of ad/post copy show a structural AI-writing pattern (the ones regex can't catch)? Patterns from FeedHive/ai-slop-detector. Advisory lint: flags go to a human or Claude, never auto-rewrite.",
+ "model": "jev-1.13.0",
+ "state_hint": "JSON {text}: one sentence or short passage (1-4 sentences) of ad script, caption or post copy. Split longer copy into passages before calling.",
+ "state_fields": [
+  "text"
+ ],
+ "questions": {
+  "contrast_frame": {
+   "type": "noul",
+   "instructions": "`text` defines something by negating something else, as a framing device: \"It's not X, it's Y\", \"Not just X, but Y\", \"The question isn't X\", \"Not a plan. Not a hope. A system.\", \"The future isn't coming. It's already here.\", \"It's fast. Or rather, instant.\". A plain statement that something is not true, or a literal comparison, is false."
+  },
+  "drumbeat": {
+   "type": "noul",
+   "instructions": "`text` uses a staccato rhythm for effect: stacks of very short fragments or one-line sentences (\"Code. Content. Customers. Every day.\"), three or more sentences starting with the same words (\"It saves time. It saves money. It saves your sanity.\"), or the same idea restated with synonyms (\"The agent drafts. The assistant reviews.\"). Ordinary spoken short sentences telling a story are false."
+  },
+  "scripted_reveal": {
+   "type": "noul",
+   "instructions": "`text` uses a staged reveal or fake-conversational setup: rhetorical question then immediate answer (\"Why does this matter? Because...\"), colon reveal (\"The best part: it's free.\"), \"What nobody tells you...\", \"This is where it gets interesting\", \"You might be wondering...\", \"And honestly? That's when it clicked.\", \"That last point matters more than it sounds.\". A real question asked of the viewer in a hook is false."
+  },
+  "puffery": {
+   "type": "noul",
+   "instructions": "`text` sounds important or profound but says nothing specific: \"marks a pivotal moment\", \"committed to delivering value\", \"Growth is a mindset, not a metric\", \"the ultimate guide\", \"your data is whispering insights\", \"content that fuels your growth engine\", \"the secret sauce\", \"Imagine a world where...\". A concrete statement of fact, even if enthusiastic, is false."
+  },
+  "generic_claim": {
+   "type": "noul",
+   "instructions": "`text` makes a vague claim with no receipt: unnamed studies or experts (\"Studies show\"), generic promises (\"AI can transform your business\"), vague notability (\"featured in numerous publications\", \"a leading expert\"), or advice with no steps (\"Optimize your posting schedule\"). A claim with a specific number, name, step or example is false."
+  }
+ },
+ "thresholds": {
+  "contrast_frame": {
+   "yes": 0.6,
+   "no": 0.4
+  },
+  "drumbeat": {
+   "yes": 0.6,
+   "no": 0.4
+  },
+  "scripted_reveal": {
+   "yes": 0.6,
+   "no": 0.4
+  },
+  "puffery": {
+   "yes": 0.6,
+   "no": 0.4
+  },
+  "generic_claim": {
+   "yes": 0.6,
+   "no": 0.4
+  }
+ },
+ "calibration": "2026-11-06, 90 passages (28 pattern examples from ai-slop-detector, 16 rewrites, 42 real script chunks assumed human). At yes>=0.6/no<=0.4: contrast 100% on 97% decided, drumbeat 100% on 98%, scripted_reveal 98% on 95%, puffery 100% on 93%, generic_claim 100% on 71%. Misses are mostly soft cases; positives are the repo's own examples, so real-world recall is untested. Advisory only."
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Pick the B-roll clip (from a kit's described clip library) that best matches a spoken line",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {line, clips: {clip_id: description}}; pass the same clips as options=",
+  "questions": {
+    "fits": {
+      "type": "noul",
+      "instructions": "At least one clip in `clips` clearly shows what `line` is talking about."
+    }
+  },
+  "dynamic_choice": {
+    "id": "clip",
+    "instructions": "Which clip in `clips` best shows what is being said in `line`? Match the literal action or object named in the line first, then its idea.",
+    "none_option": "None of the clips fits this line"
+  },
+  "thresholds": {
+    "clip": {
+      "min_confidence": 0.5
+    }
+  },
+  "calibration": "2026-10-21 on 128 lines: NOT ADOPTED. exact clip 41% (71% at conf>=0.9, 30% of lines); right clip in top 3 69%. Clip descriptions were thin; retest when kits have real clip manifests.",
+  "status": "not adopted"
+}

@@ -1,0 +1,102 @@
+{
+ "description": "Landing page audit step 1: which SOP vertical a paid-traffic landing page belongs to, what kind of page it is, and what action it asks for",
+ "model": "jev-1.13.0",
+ "state_hint": "JSON from lp-audit/score.py: {url, title, h1, headings, first_screen_text, ctas, embeds, text}. Used by lp-audit/score.py.",
+ "state_fields": [
+  "url",
+  "title",
+  "h1",
+  "headings",
+  "first_screen_text",
+  "ctas",
+  "embeds",
+  "text"
+ ],
+ "questions": {
+  "vertical": {
+   "type": "choice",
+   "instructions": "What kind of business is this page selling for? Judge from what the page sells and the action it asks for.",
+   "criteria": {
+    "ecom": {
+     "what": "Sells physical products online that ship to the buyer (supplements, apparel, beauty, food, gadgets, home goods, pet products).",
+     "not_for": "Software, services, courses or local appointments."
+    },
+    "high_ticket": {
+     "what": "Sells a coaching program, course, consulting, agency or done-for-you service, usually by booking a sales call, applying, joining a webinar or buying an info product.",
+     "not_for": "A local business that comes to the buyer's home or that the buyer visits in person.",
+     "examples": [
+      "Book a strategy call to scale your agency",
+      "Free training: how to hit $10k/mo",
+      "Apply to work with us"
+     ]
+    },
+    "home_service": {
+     "what": "A local company that does work at the buyer's home or property: HVAC, roofing, plumbing, solar, windows, landscaping, pest control, cleaning, remodeling, moving.",
+     "not_for": "Businesses the buyer visits in person."
+    },
+    "local_service": {
+     "what": "A local appointment business the buyer visits or consults: clinic, med spa, dentist, chiropractor, gym or studio, salon, law firm, local financial or real-estate agent.",
+     "not_for": "Work done at the buyer's home; national online programs."
+    },
+    "saas_web": {
+     "what": "Web software or a B2B tech product: free trial, sign up, book a demo, pricing per seat or month.",
+     "not_for": "A phone app whose main action is installing from the App Store or Google Play."
+    },
+    "mobile_app": {
+     "what": "A consumer phone app whose main action is downloading from the App Store or Google Play.",
+     "not_for": "Web software used in a browser."
+    },
+    "other": "None of the above (nonprofit, media, event tickets, marketplace, recruiting, etc.)"
+   }
+  },
+  "page_type": {
+   "type": "choice",
+   "instructions": "What kind of page is this?",
+   "criteria": {
+    "product_page": "A product detail page for one product (or a few variants) with add to cart",
+    "sales_page": "A long-form sales page or advertorial for one offer",
+    "vsl_page": "A page built around a sales video, with a button or application under it",
+    "optin_page": "A short page that asks for name/email to get something (free training, guide, webinar seat)",
+    "quote_form_page": "A short local-service page with a quote, estimate or booking form",
+    "homepage": "A company homepage or general site page with navigation to many sections",
+    "collection_page": "A store category or collection grid of many products",
+    "trial_or_demo_page": "A software landing page asking to start a trial, sign up or book a demo",
+    "app_store_listing": "An App Store or Google Play listing, or a page whose only job is sending people there",
+    "other": "Anything else"
+   }
+  },
+  "primary_action": {
+   "type": "choice",
+   "instructions": "What is the main action the page asks the visitor to take?",
+   "criteria": {
+    "buy": "Buy / add to cart / order now",
+    "book_call": "Book a call, apply, or schedule a consultation or strategy session",
+    "request_quote": "Request a quote, estimate or inspection with a form",
+    "call_phone": "Call a phone number",
+    "start_trial": "Start a free trial or sign up for software",
+    "book_demo": "Book a software demo",
+    "install_app": "Download/install an app",
+    "opt_in": "Give an email/phone to get a free resource, training or webinar seat",
+    "other": "Something else, or no clear action"
+   }
+  },
+  "ticket": {
+   "type": "score",
+   "instructions": "Roughly how expensive is the main thing being sold (from prices and wording on the page)?",
+   "criteria": [
+    "Low ticket: under about $100 (most consumer products, cheap apps)",
+    "Mid ticket: about $100-$2,000 (premium products, local jobs, software plans, small courses)",
+    "High ticket: over about $2,000 (coaching, agency retainers, big home projects, enterprise software)"
+   ]
+  }
+ },
+ "thresholds": {
+  "vertical": {
+   "min_confidence": 0.7
+  },
+  "page_type": {
+   "min_confidence": 0.6
+  }
+ },
+ "calibration": "2026-10-29, 30 pages labelled blind by Sonnet: vertical 97% (100% at >=0.8, 93% coverage; miss: Noom telehealth/app → high_ticket), page_type 100%, 0 flips on reorder."
+}

@@ -1,0 +1,72 @@
+{
+ "description": "Winning Ads Library: tag an analysed ad with industry, business models and CTA type (Market Proof pipeline, tag_library.py)",
+ "model": "jev-1.13.0",
+ "state_hint": "JSON {advertiser, ad_title, ad_copy (<=600 chars), landing_url, offer, cta, breakdown_format}",
+ "state_fields": ["advertiser", "ad_title", "ad_copy", "landing_url", "offer", "cta", "breakdown_format"],
+ "questions": {
+  "industry": {
+   "type": "choice",
+   "instructions": "Which industry is the advertiser (`advertiser`) in, judging by what the ad sells?",
+   "criteria": {
+    "Med Spa & Aesthetics": "Botox, fillers, laser, facials, cosmetic clinics, plastic surgery",
+    "Health & Wellness": "Clinics, IV therapy, weight loss, therapy, wellness services (not supplements sold online)",
+    "Fitness": "Gyms, studios, personal training, fitness programs",
+    "Financial Services & Lending": "Loans, MCA, mortgages, credit, investing, lead gen sold to lenders",
+    "Insurance": "Insurance products, or lead gen sold to insurance agents",
+    "Real Estate": "Agents, brokerages, investing in property, lead gen sold to realtors",
+    "Home Services": "Roofing, HVAC, contractors, cleaning, landscaping, tree service",
+    "B2B Services & Agencies": "Marketing agencies, appointment setting, outbound, sales training, B2B consulting",
+    "SaaS & Apps": "Software or apps sold as the product (not an agency)",
+    "Creator Economy": "Tools, platforms or services for creators and influencers to earn money",
+    "Coaching & Courses": "Business or personal coaching, courses, masterminds, info products",
+    "Ecom: Beauty & Personal Care": "Skincare, cosmetics, hair, grooming products shipped to the buyer",
+    "Ecom: Apparel & Accessories": "Clothing, shoes, hats, jewelry, bags",
+    "Ecom: Home & Lifestyle": "Home goods, decor, rugs, gadgets, pets",
+    "Ecom: Food & Beverage": "Food, drinks, alcohol, snacks",
+    "Ecom: Health & Supplements": "Supplements, vitamins, protein, health products shipped",
+    "Ecom: Other": "Any other physical product sold online",
+    "Legal": "Law firms and legal services",
+    "Education": "Schools, tutoring, certifications",
+    "Hospitality & Travel": "Hotels, short-term rentals, travel, restaurants",
+    "Automotive": "Car sales, detailing, repair",
+    "Other": "None of the above fits"
+   }
+  },
+  "cta_type": {
+   "type": "choice",
+   "instructions": "What does the ad ask the viewer to do? Use `cta`, `ad_copy` and `landing_url`.",
+   "criteria": {
+    "Book a call / consult": "Book a call, consultation, strategy session or demo with a person",
+    "Sign up / start free": "Create an account, free trial, join for free",
+    "Download app": "Install an app",
+    "Buy / shop now": "Purchase a product",
+    "Claim offer / discount": "Claim a deal, coupon, first-visit discount",
+    "Learn more": "Generic learn more or watch more with no stronger ask",
+    "Apply / see if you qualify": "Apply, check eligibility, see if your market is available",
+    "Get a quote / audit": "Free quote, estimate, audit or assessment",
+    "Join membership": "Join a paid membership or subscription",
+    "DM / message": "Send a message or comment a keyword",
+    "Other": "None of the above"
+   }
+  },
+  "high_ticket": {"type": "noul", "instructions": "The thing sold costs the buyer roughly $1,000 or more (a high-ticket service, program or B2B contract)."},
+  "low_ticket_service": {"type": "noul", "instructions": "It is a service or program costing under about $1,000 (a treatment, a class, a low-cost plan), not a physical product."},
+  "ecom": {"type": "noul", "instructions": "It sells a physical product shipped to the buyer."},
+  "subscription": {"type": "noul", "instructions": "The offer is a recurring subscription or membership."},
+  "saas_app": {"type": "noul", "instructions": "The product is software or an app."},
+  "info_product": {"type": "noul", "instructions": "The product is a course, coaching program, community or other info product."},
+  "local_business": {"type": "noul", "instructions": "It is a local business serving one city or area in person."},
+  "b2b": {"type": "noul", "instructions": "The buyer is a business (the ad targets owners or teams buying for their company)."},
+  "lead_gen": {"type": "noul", "instructions": "The ad's goal is a lead or booked call rather than a direct purchase."},
+  "marketplace": {"type": "noul", "instructions": "It is a marketplace or platform connecting two sides (e.g. creators and fans, buyers and sellers)."}
+ },
+ "thresholds": {
+  "industry": {"min_confidence": 0.6},
+  "cta_type": {"min_confidence": 0.6},
+  "high_ticket": {"yes": 0.7, "no": 0.3}, "low_ticket_service": {"yes": 0.7, "no": 0.3}, "ecom": {"yes": 0.7, "no": 0.3},
+  "subscription": {"yes": 0.7, "no": 0.3}, "saas_app": {"yes": 0.7, "no": 0.3}, "info_product": {"yes": 0.7, "no": 0.3},
+  "local_business": {"yes": 0.7, "no": 0.3}, "b2b": {"yes": 0.7, "no": 0.3}, "lead_gen": {"yes": 0.7, "no": 0.3},
+  "marketplace": {"yes": 0.7, "no": 0.3}
+ },
+ "calibration": "Not calibrated (2026-10-23). Unsure answers (status review) go to the Sonnet tagging pass in tag_library.py, which confirms or fixes them."
+}

@@ -1,0 +1,118 @@
+{
+  "description": "Opinion mining for the iMessage essay: what a Reddit comment says about answering a text with only a reaction (Tapback, heart, thumbs-up, emoji react) instead of a written reply",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {thread_title, comment}. One comment per call.",
+  "questions": {
+    "on_topic": {
+      "type": "noul",
+      "instructions": "`comment` gives the writer's own view or experience of replying to a message with only a reaction (Tapback, heart, like, thumbs-up, emoji reaction) instead of typing a reply. Jokes, off-topic chat, questions without a view, and comments about something else in `thread_title` are no."
+    },
+    "stance": {
+      "type": "choice",
+      "instructions": "What does `comment` say about a reaction-only reply?",
+      "criteria": {
+        "dismissive": {
+          "what": "Says a reaction-only reply is rude, cold, lazy, passive-aggressive, conversation-ending, or makes them feel ignored or brushed off.",
+          "not_for": "Comments that also say it is fine in some situations; use depends.",
+          "examples": [
+            "Hearting my long message is the same as ignoring it",
+            "A thumbs up feels so cold",
+            "It just kills the conversation"
+          ]
+        },
+        "fine": {
+          "what": "Says a reaction-only reply is fine, polite, caring, efficient, or a good way to acknowledge without forcing a reply; or defends doing it.",
+          "not_for": "Comments that say it is fine only for some messages or some people; use depends.",
+          "examples": [
+            "A heart means I saw it and I love you",
+            "Reactions are great, nothing else to say",
+            "I react so they know I read it"
+          ]
+        },
+        "depends": {
+          "what": "Says it depends on the message (logistics vs emotional), the relationship, the person, the age group, or which reaction is used.",
+          "not_for": "A clear one-sided view.",
+          "examples": [
+            "Fine for 'I'm here', rude if I poured my heart out",
+            "My mom uses thumbs up and means nothing by it",
+            "Heart is fine, thumbs up is aggressive"
+          ]
+        },
+        "no_view": {
+          "what": "No opinion on reaction-only replies: a joke, a question, off-topic, or only describes a feature.",
+          "not_for": "Any comment that takes a side or says it depends.",
+          "examples": [
+            "lol same",
+            "How do you do the haha reaction?",
+            "This thread is wild"
+          ]
+        }
+      }
+    },
+    "reason": {
+      "type": "choice",
+      "instructions": "The main reason `comment` gives for its view. Pick none if it gives no reason or has no view.",
+      "criteria": {
+        "ends_conversation": {
+          "what": "The reaction closes or kills the conversation; nothing to respond to.",
+          "not_for": "Effort or feelings without the closing idea.",
+          "examples": [
+            "Where do I go from a heart?"
+          ]
+        },
+        "low_effort": {
+          "what": "It feels lazy, low effort, or like they don't care enough to type.",
+          "not_for": "Efficiency framed positively.",
+          "examples": [
+            "Couldn't even type two words"
+          ]
+        },
+        "acknowledges": {
+          "what": "It shows the message was seen or appreciated without demanding more; closure, no need to reply.",
+          "not_for": "Pure speed or convenience.",
+          "examples": [
+            "It's a way to say got it"
+          ]
+        },
+        "efficient": {
+          "what": "It is quick, convenient, avoids clutter or needless replies, fits busy people or group chats.",
+          "not_for": "Emotional acknowledgement.",
+          "examples": [
+            "Saves us a pointless 'ok' text"
+          ]
+        },
+        "message_type": {
+          "what": "It depends on what the original message was (logistics, news, emotional, a question).",
+          "not_for": "Who sent it.",
+          "examples": [
+            "Not when I asked a question"
+          ]
+        },
+        "generation_or_person": {
+          "what": "Different ages, family members, or personalities read reactions differently.",
+          "not_for": "Message content.",
+          "examples": [
+            "Boomers think thumbs up is friendly"
+          ]
+        },
+        "none": {
+          "what": "No reason given, or no view.",
+          "not_for": "Any comment that gives a reason.",
+          "examples": [
+            "agreed"
+          ]
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "stance": {
+      "min_confidence": 0.6
+    },
+    "on_topic": {
+      "yes": 0.8,
+      "no": 0.2
+    }
+  },
+  "calibration": "2026-10-21: 30 hand-labelled Reddit comments. stance 77% overall; at conf>=0.6 decides 67% at 95%; 2/30 flips on reorder. Unsure -> Claude."
+}

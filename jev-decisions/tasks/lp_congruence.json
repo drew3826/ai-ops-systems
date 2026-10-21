@@ -1,0 +1,22 @@
+{
+ "description": "Landing page audit (SOP 1.2): does the page continue the ad's conversation",
+ "model": "jev-1.13.0",
+ "state_hint": "JSON {ad_hook, ad_text, page_headline, first_screen_text}. ad_hook = first line spoken/shown in the ad; ad_text = primary text or script excerpt.",
+ "state_fields": ["ad_hook", "ad_text", "page_headline", "first_screen_text"],
+ "questions": {
+  "hook_congruence": {
+   "type": "score",
+   "instructions": "How well does the page's opening (`page_headline` and `first_screen_text`) continue the promise made in `ad_hook` / `ad_text`?",
+   "criteria": [
+    "Unrelated: the page opening is about something else, or is generic brand copy with no link to the ad's promise",
+    "Same topic, different promise: same product or service, but the page leads with a different benefit or angle than the ad",
+    "Same promise, different words: the page makes the ad's promise, but in new wording",
+    "Same promise in the same language: the page headline echoes the ad's hook almost word for word"
+   ]
+  },
+  "same_audience": {"type": "noul", "instructions": "The page opening speaks to the same type of person the ad calls out (if the ad calls out no one specific, answer yes when the page fits whoever the ad would attract)."},
+  "ad_claim_above_fold": {"type": "noul", "instructions": "The specific offer, number or claim in the ad (price, discount, timeframe, result) also appears in `first_screen_text`. If the ad makes no specific claim, answer yes."}
+ },
+ "thresholds": {"same_audience": {"yes": 0.75, "no": 0.25}, "ad_claim_above_fold": {"yes": 0.75, "no": 0.25}},
+ "calibration": "not yet calibrated"
+}

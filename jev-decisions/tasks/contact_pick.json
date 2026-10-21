@@ -1,0 +1,20 @@
+{
+  "description": "Pick the best person at a company to pitch UGC / ad creative to, from a people-search result",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {company, segment, signal, people: {p0: 'Title', p1: 'Title', ...}}. Build the choice criteria from the same ids (see enrich.py).",
+  "questions": {
+    "owns_creative": {
+      "type": "noul",
+      "instructions": "At least one person in `people` plausibly decides on buying ad creative, UGC videos or paid social for this company (marketing, growth, performance, ecommerce or creative leadership, or the founder/owner/CEO of a small company)."
+    }
+  },
+  "dynamic_choice": {
+    "id": "best",
+    "instructions": "Meridian Growth Studio sells UGC video ads. Which person in `people` is the best single contact to pitch: the one who most likely decides on buying ad creative / paid social for `company`? Prefer heads of growth, performance, paid, acquisition, ecommerce or creative; then marketing directors/VPs and CMOs; then founders/CEOs/owners at small companies. Avoid sales, operations, engineering, finance, HR, recruiting, interns and assistants.",
+    "none_option": "No one listed decides on ad creative or paid social"
+  },
+  "thresholds": {
+    "best": {"min_confidence": 0.4},
+    "owns_creative": {"yes": 0.6, "no": 0.25}
+  }
+}

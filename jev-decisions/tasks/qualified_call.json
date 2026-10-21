@@ -1,0 +1,90 @@
+{
+  "description": "agency sales calls: does a held call meet the agency's qualified rule (ad spend >= $50/day now, creative budget >= $3K), judged from the Sales Call Intel note",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {spend, running, budget, outcome} lines copied from a GHL 'Sales Call Intel' note",
+  "state_fields": [
+    "spend",
+    "running",
+    "budget",
+    "outcome"
+  ],
+  "questions": {
+    "spend_fit": {
+      "type": "choice",
+      "instructions": "From `spend` and `running`, how much is this prospect spending on paid ads right now? $50 a day is about $1,500 a month.",
+      "criteria": {
+        "meets": {
+          "what": "Currently spending at least $50/day or $1,500/month on paid ads (any platform)",
+          "not_for": "Past spend they have stopped, planned or hoped-for spend, or total budgets that are not monthly ad spend",
+          "examples": [
+            "$3,000/month ($100/day) on Meta",
+            "$500 per day on Meta",
+            "$10K/month across Google and Meta"
+          ]
+        },
+        "below": {
+          "what": "Currently running ads but under $50/day or $1,500/month",
+          "examples": [
+            "$25/day",
+            "About $660 this month on Meta",
+            "boosting posts occasionally"
+          ]
+        },
+        "not_spending": {
+          "what": "Not running paid ads now (stopped, never started, organic only, pre-launch)",
+          "examples": [
+            "Not currently spending on ads",
+            "previously $20/day, now $0",
+            "haven't done any Meta ads yet"
+          ]
+        },
+        "unknown": {
+          "what": "The note does not say how much they spend now",
+          "examples": [
+            "Not mentioned",
+            "running ads but no amount given"
+          ]
+        }
+      }
+    },
+    "budget_fit": {
+      "type": "choice",
+      "instructions": "From `budget` and `outcome`, can this prospect put at least $3,000 toward ad creative with us?",
+      "criteria": {
+        "meets": {
+          "what": "Bought or clearly ready to pay $3,000 or more for creative, or stated a creative budget of $3K+",
+          "examples": [
+            "$4,000 package for 20 videos",
+            "budget $5K for creatives",
+            "fine with $3K for 20 ads"
+          ]
+        },
+        "below": {
+          "what": "Their creative budget is under $3,000: chose or asked for a smaller package, said $3K is too much, or stated a lower cap",
+          "examples": [
+            "Declined $3K package",
+            "Preferred around $1,000/month",
+            "considering the $1,500 package",
+            "previously paid $600 for 7 ads"
+          ]
+        },
+        "unknown": {
+          "what": "The note gives no creative budget or the call never got to price",
+          "examples": [
+            "Not mentioned",
+            "requested a proposal, no budget stated"
+          ]
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "spend_fit": {
+      "min_confidence": 0.75
+    },
+    "budget_fit": {
+      "min_confidence": 0.75
+    }
+  },
+  "calibration": "2026-11-13 NOT ADOPTED: on 85 agency calls (Oct 14-Nov 12) spend_fit mislabelled ~15 (read 'Not mentioned' as not_spending; called $8K/mo and $300-500/day not_spending). Claude labelled by hand instead. Needs a labelled set and reworded options before use."
+}

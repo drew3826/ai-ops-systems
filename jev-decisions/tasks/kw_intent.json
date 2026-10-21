@@ -1,0 +1,102 @@
+{
+ "description": "Search-ads / SEO keyword triage for Meridian Growth Studio (UGC video ad agency selling UGC ads to brands): intent class + should it be a negative keyword",
+ "model": "jev-1.13.0",
+ "state_hint": "One keyword as plain text (e.g. 'ugc agency dallas'). Optionally JSON {keyword, niche}. One keyword per call; run over a jsonl with `jev.py run kw_intent --jsonl kws.jsonl --out out.jsonl`.",
+ "questions": {
+  "intent": {
+   "type": "choice",
+   "instructions": "What is the person typing `keyword` into Google most likely trying to do? Judge as a search for a UGC video ad agency / UGC ads service (Meridian Growth Studio sells UGC video ads to brands).",
+   "criteria": {
+    "buyer_hire": {
+     "what": "A brand wants to hire an agency, service or producer to make UGC ads or ad creative, including by city or by the brand's own vertical (ugc ads for dentists, ugc agency dallas, real estate ugc, ugc for hvac).",
+     "not_for": "Wanting UGC work for themselves, free tools, or explainers.",
+     "examples": [
+      "ugc agency",
+      "ugc content creation services",
+      "hire ugc creators",
+      "ugc ads for roofers",
+      "video ad creative agency",
+      "ugc agency dallas"
+     ]
+    },
+    "buyer_research": {
+     "what": "A brand is comparing, pricing or evaluating UGC ads or agencies, or wants alternatives, vs-comparisons, effectiveness or cost info, with no explicit ask to hire.",
+     "not_for": "Plain definitions of what UGC is, or tools.",
+     "examples": [
+      "ugc pricing",
+      "how much does ugc cost",
+      "billo alternative",
+      "ugc ads vs traditional ads",
+      "ugc agency vs affiliate marketing",
+      "ugc marketplace for video ads"
+     ]
+    },
+    "competitor_brand": {
+     "what": "The name of a specific UGC agency, platform or marketplace (competitor), alone or with a word like login, reviews, jobs.",
+     "not_for": "Generic category words with no brand name.",
+     "examples": [
+      "billo",
+      "cohley",
+      "minisocial",
+      "ugc factory",
+      "insense",
+      "northwind"
+     ]
+    },
+    "creator_or_job": {
+     "what": "A creator or job seeker who wants to do or get paid for UGC work: jobs, how to become a creator, creator rates/income, creator platforms, portfolios, courses, agencies to join.",
+     "not_for": "Brands wanting to hire creators.",
+     "examples": [
+      "ugc creator jobs",
+      "how to become a ugc creator",
+      "how much does ugc make",
+      "ugc creator portfolio",
+      "best ugc platforms for creators"
+     ]
+    },
+    "diy_or_tool": {
+     "what": "Wants a free tool, software, AI generator, ad-platform login or manager, or to make the ads themselves.",
+     "not_for": "Agencies or services.",
+     "examples": [
+      "ai ugc generator",
+      "tiktok ads manager",
+      "meta ads library",
+      "ugc videos free",
+      "ugc ad hooks",
+      "how to create video advertisement"
+     ]
+    },
+    "irrelevant": {
+     "what": "Generic definitions (what is ugc), example galleries, unrelated meanings (ugc net exam, Roblox ugc, University Grants Commission), media/news sites, other services (explainer video, Google Ads agency, videographer), junk.",
+     "not_for": "Anything about hiring or pricing UGC ads.",
+     "examples": [
+      "what is ugc",
+      "ugc net exam",
+      "ad age",
+      "ugc ad examples",
+      "google ads agency",
+      "explainer video agency"
+     ]
+    }
+   }
+  },
+  "negative": {
+   "type": "noul",
+   "instructions": "Should `keyword` be a NEGATIVE keyword (blocked) in a Google search campaign for Meridian Growth Studio, an agency that sells UGC video ads to brands? Answer yes when the searcher is NOT a brand looking to hire, buy or price UGC ads or an ad creative agency.",
+   "criteria": {
+    "true": "Creators or job seekers; free or DIY tools, AI generators, ad-platform logins and managers; plain definitions (what is ugc); example galleries; unrelated meanings (ugc net exam, Roblox, University Grants Commission); media or news sites; other services (explainer videos, Google Ads management, videographers, rental ad accounts); junk; or the competitor northwind.",
+    "false": "A brand hiring a UGC agency or service, including by city or vertical (ugc ads for roofers, ugc agency dallas); a brand comparing, pricing or evaluating UGC ads or agencies; alternatives to a competitor; or another competitor brand name, which is reviewed separately and is not a negative."
+   }
+  }
+ },
+ "thresholds": {
+  "intent": {
+   "min_confidence": 0.8
+  },
+  "negative": {
+   "yes": 0.8,
+   "no": 0.2
+  }
+ },
+ "calibration": "2026-11-06 on 283 keywords from paid-keywords-2026-11-05 + keywords-2026-10-18 + hand-written hard cases (shortlist.csv = buyer evidence, rest labelled by Claude, strict: definitions/examples = irrelevant, competitors negative=no except northwind; labels in labelled/kw_intent-2026-11-06.jsonl). intent: 82% overall; at confidence>=0.8 98% right on 60% of keywords (>=0.7: 96% on 68%; >=0.9: 99% on 47%). Main confusion buyer_research vs buyer_hire. negative: 82% overall; at yes>=0.8/no<=0.2 100% right but only 28% decided (the 'no' side is weak, mid values for vertical/hire terms), so most negatives come from intent: treat intent in creator_or_job/diy_or_tool/irrelevant at conf>=0.8 as negative. Target (>=95% with <=30% review) NOT met: review share is 40% at the chosen thresholds, kept conservative. Thresholds were tuned on this same set (small overfit risk), labels are one labeller's. Code must force northwind (any 'northwind'/'northwind') to negative=yes regardless of Jev."
+}

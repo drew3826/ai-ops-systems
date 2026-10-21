@@ -1,0 +1,30 @@
+{
+  "description": "Generic filter for scraped items (posts, ads, leads, jobs, SERP results): relevance to a topic, a keep rule, seller/spam check",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {topic: 'what we are looking for', keep_rule: 'optional: the exact keep criteria', item: {only the fields that matter}}. Use filter_items.py.",
+  "questions": {
+    "relevance": {
+      "type": "score",
+      "instructions": "How well does `item` match `topic`?",
+      "criteria": [
+        "Unrelated to `topic`, or only shares a keyword with it",
+        "Touches the same field as `topic` but is not what we are looking for",
+        "Partly what we are looking for: right area, but missing an important part of `topic`",
+        "Clearly what `topic` describes",
+        "A textbook example of what `topic` describes, with a concrete detail that proves it"
+      ]
+    },
+    "meets_rule": {
+      "type": "noul",
+      "instructions": "`item` meets every condition in `keep_rule`. If there is no `keep_rule`, answer whether `item` is worth a human's attention for `topic`."
+    },
+    "seller_or_spam": {
+      "type": "noul",
+      "instructions": "`item` is someone selling a service to the same audience (agency, freelancer, creator, course seller, recruiter), spam, a bot, or a generic repost."
+    }
+  },
+  "thresholds": {
+    "meets_rule": {"yes": 0.8, "no": 0.15}
+  },
+  "calibration": "Not calibrated: generic task, thresholds are deliberately cautious (drop only at meets_rule <= 0.15 or relevance level 0 with confidence >= 0.8). Calibrate a dedicated task when a filter becomes recurring."
+}

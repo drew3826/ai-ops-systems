@@ -1,0 +1,14 @@
+{
+ "description": "Landing page audit: which sub-niche in the titans library a client page belongs to (options come from lp-audit/titans/library.json for the page's vertical)",
+ "model": "jev-1.13.0",
+ "state_hint": "JSON {url, title, h1, first_screen_text, headings}. Options are passed per call (dynamic_choice).",
+ "state_fields": ["url", "title", "h1", "first_screen_text", "headings"],
+ "questions": {},
+ "dynamic_choice": {
+  "id": "niche",
+  "instructions": "Which of these sub-niches is the business on this page closest to? Pick the one whose buyers and offer are most like this page's.",
+  "none_option": "None of these is close"
+ },
+ "thresholds": {"niche": {"min_confidence": 0.5}},
+ "calibration": "not yet calibrated"
+}

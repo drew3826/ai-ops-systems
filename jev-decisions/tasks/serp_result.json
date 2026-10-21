@@ -1,0 +1,30 @@
+{
+  "description": "Classify what kind of page one search result is (Google organic, AI Overview or AI-answer citation) for Meridian Growth Studio share-of-voice",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {keyword, result: {domain, title, description}}. Used by SEO-AEO/research/share-of-voice-*/classify.py. Owner is a separate task: serp_domain.",
+  "questions": {
+    "page_type": {
+      "type": "choice",
+      "instructions": "What kind of page is `result` (judge from title and description)?",
+      "criteria": {
+        "listicle": "A ranked or 'best/top N' list of companies, tools or examples",
+        "guide": "An explainer, how-to or definition article",
+        "pricing": "A page about prices, rates, packages or a rate card",
+        "comparison": "An X vs Y or alternatives page",
+        "service_page": "A company's own homepage, service or product landing page",
+        "discussion": "A forum thread, Q&A or social post",
+        "examples_gallery": "A collection of example ads, hooks or templates",
+        "video": "A video",
+        "data_study": "Original research, a study, report or statistics",
+        "job_or_listing": "A job post, gig or marketplace/profile listing",
+        "other": "Anything else"
+      }
+    }
+  },
+  "thresholds": {
+    "page_type": {
+      "min_confidence": 0.6
+    }
+  },
+  "calibration": "2026-10-26, 70 hand-labelled Google top-10 results (58 UGC + Meta-ads keywords): page_type 84% overall, 86% at >=0.6 (90% decided alone); main confusion examples_gallery vs listicle. intent_fit (4-level score) was tested at 63% and removed: don't use Jev for 'how good is this result'."
+}

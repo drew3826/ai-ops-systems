@@ -1,0 +1,116 @@
+{
+  "description": "Opinion mining for the iMessage essay: what a Reddit comment says about sending several short texts in a row vs one longer message",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {thread_title, comment}. One comment per call.",
+  "questions": {
+    "on_topic": {
+      "type": "noul",
+      "instructions": "`comment` gives the writer's own view or experience of sending or receiving several short texts in a row (split messages, bursts, one line per message) versus one longer message (a block or paragraph). Jokes, off-topic chat and questions without a view are no."
+    },
+    "stance": {
+      "type": "choice",
+      "instructions": "Which way does `comment` lean?",
+      "criteria": {
+        "prefers_one_message": {
+          "what": "Prefers one complete message; finds several short texts in a row annoying, stressful, spammy, or a notification flood.",
+          "not_for": "Comments that dislike long blocks of text.",
+          "examples": [
+            "Stop sending 6 texts, my phone keeps buzzing",
+            "Just put it in one message",
+            "Text like you're writing, not talking"
+          ]
+        },
+        "prefers_short_bursts": {
+          "what": "Prefers or defends several short texts; finds one long block overwhelming, intimidating, serious, cold, or hard to read.",
+          "not_for": "Comments that dislike many short texts.",
+          "examples": [
+            "A paragraph text means something is wrong",
+            "Walls of text stress me out",
+            "I text how I talk, one thought at a time"
+          ]
+        },
+        "depends": {
+          "what": "Says it depends on the person, the topic, the relationship, the platform, or the situation; or likes each for different things.",
+          "not_for": "A clear one-sided view.",
+          "examples": [
+            "Bursts with friends, one message at work",
+            "Long text for serious stuff, bursts for chatting"
+          ]
+        },
+        "no_view": {
+          "what": "No opinion on message splitting: joke, question, off-topic.",
+          "not_for": "Any comment that takes a side or says it depends.",
+          "examples": [
+            "lmao",
+            "What app is this?"
+          ]
+        }
+      }
+    },
+    "reason": {
+      "type": "choice",
+      "instructions": "The main reason `comment` gives for its view. Pick none if no reason or no view.",
+      "criteria": {
+        "notifications": {
+          "what": "Many texts mean many buzzes, notifications, or interruptions.",
+          "not_for": "Reading difficulty.",
+          "examples": [
+            "My phone goes off 10 times"
+          ]
+        },
+        "like_speech": {
+          "what": "Splitting feels like talking: natural rhythm, one thought at a time, casual flow.",
+          "not_for": "Readability.",
+          "examples": [
+            "It's how I talk"
+          ]
+        },
+        "readability": {
+          "what": "Easier or harder to read or follow; walls of text are hard on a phone; bursts are fragmented.",
+          "not_for": "Emotional tone.",
+          "examples": [
+            "Can't read a wall on my phone"
+          ]
+        },
+        "tone_signal": {
+          "what": "Long blocks feel serious, angry, formal or like bad news; bursts feel casual, excited or anxious.",
+          "not_for": "Readability.",
+          "examples": [
+            "Paragraph = we need to talk"
+          ]
+        },
+        "wait_for_finish": {
+          "what": "Not knowing when they are done; replying mid-burst; waiting for the full thought.",
+          "not_for": "Notifications alone.",
+          "examples": [
+            "I never know when to reply"
+          ]
+        },
+        "generation_or_person": {
+          "what": "Ages, personalities or neurotypes (e.g. ADHD) text differently.",
+          "not_for": "Situation.",
+          "examples": [
+            "Gen Z texts in bursts"
+          ]
+        },
+        "none": {
+          "what": "No reason given, or no view.",
+          "not_for": "Any comment with a reason.",
+          "examples": [
+            "this"
+          ]
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "stance": {
+      "min_confidence": 0.9
+    },
+    "on_topic": {
+      "yes": 0.8,
+      "no": 0.2
+    }
+  },
+  "calibration": "2026-10-21: 30 hand-labelled Reddit comments. stance 73% overall (main error: no_view -> a side); at conf>=0.9 decides 50% at 93%; 5/30 flips on reorder. Unsure -> Claude."
+}

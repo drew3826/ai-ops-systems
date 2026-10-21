@@ -1,0 +1,34 @@
+{
+  "description": "Per sentence of an ad script/transcript: does it make a claim, price/offer or stat that Drew must check (Meta ad policy)",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {sentence, client: short description, before: previous sentence}. One sentence per call.",
+  "state_fields": [
+    "sentence",
+    "client",
+    "before"
+  ],
+  "questions": {
+    "income_claim": {
+      "type": "noul",
+      "instructions": "`sentence` states or implies a specific earnings, savings, money or financial result for the viewer or for customers (\"make $10k a month\", \"save thousands in taxes\", \"one client hired two loan officers with $45M\")."
+    },
+    "health_claim": {
+      "type": "noul",
+      "instructions": "`sentence` says or implies that the product or treatment diagnoses, treats, cures or prevents something, or produces a specific health or body result (including \"supports focus/energy/strength\"). A disclaimer that it does NOT do these is false."
+    },
+    "guarantee": {
+      "type": "noul",
+      "instructions": "`sentence` promises or implies a guaranteed, certain or risk-free result (\"paid 100% on time every month\", \"98% approval, and if denied they just resubmit\"). \"No guarantees\" disclaimers are false."
+    },
+    "personal_attribute": {
+      "type": "noul",
+      "instructions": "`sentence` asserts or implies that the VIEWER has a personal attribute: a health condition or symptom, vulnerable personal financial status (debt, bad credit, denied loans), age, race, ethnicity or national origin, religion, sexual orientation, gender identity, disability. The speaker describing themselves, or a business's cash-flow problem, is false."
+    },
+    "price_offer_stat": {
+      "type": "noul",
+      "instructions": "`sentence` states a specific price, discount, bonus, free deliverable, deadline or statistic/number that would need to match the approved offer. A generic \"book a free call\" is false."
+    }
+  },
+  "thresholds": {},
+  "calibration": "2026-10-21 on 207 sentences / 73 past ads: income 89%, health 96%, guarantee 98%, personal_attribute 95%, price/offer 78%. Flag rule any>=0.2 catches 87/92 must-check lines (95%); misses are soft implied claims. Safety net only, on top of ad-editing-base rules."
+}

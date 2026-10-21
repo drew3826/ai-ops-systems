@@ -1,0 +1,50 @@
+{
+  "description": "Raw talking-head transcript: is this segment part of the final read, or a restart / superseded take / aside to cut",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {segments: {s000: text, s001: text, ...} (the whole raw transcript, split at pauses >=0.35s and sentence ends, in recording order), target: 's0NN', script: optional}. One call per target segment.",
+  "questions": {
+    "status": {
+      "type": "choice",
+      "instructions": "This is the raw recording of someone reading an ad to camera, including retakes. Classify segment `target` (look it up in `segments`). The edit keeps the LAST complete, fluent take of each line and cuts everything else.",
+      "criteria": {
+        "keeper": {
+          "what": "Part of the final read: the last complete, fluent take of its line, or a line said only once and said well.",
+          "not_for": "A line that is said again later in `segments`."
+        },
+        "superseded": {
+          "what": "A complete take of a line that the speaker says again later in `segments` (a later segment repeats the same or nearly the same words).",
+          "not_for": "The last take of the line."
+        },
+        "restart": {
+          "what": "A false start or abandoned attempt: the line breaks off, trails into a stumble, or the speaker immediately starts the same line over.",
+          "examples": [
+            "So if you're tired of, uh--",
+            "We'll create all of-- we'll create all of it for you"
+          ]
+        },
+        "aside": {
+          "what": "Not part of the ad at all: the speaker apologising, swearing, talking to someone off camera, or counting in.",
+          "examples": [
+            "Sorry, sorry, sorry.",
+            "Ugh.",
+            "Okay, one more time."
+          ]
+        }
+      }
+    },
+    "repeated_later": {
+      "type": "noul",
+      "instructions": "The words of segment `target` (or nearly the same words) are spoken again in a later segment of `segments`."
+    },
+    "complete_and_fluent": {
+      "type": "noul",
+      "instructions": "Segment `target` is a complete phrase or sentence delivered without a stumble, restart or trailing off."
+    }
+  },
+  "thresholds": {
+    "status": {
+      "min_confidence": 0.7
+    }
+  },
+  "calibration": "2026-10-21 on 219 segments from 12 past ads: keep-vs-cut right 95% overall, 99% at confidence>=0.7 (81% of segments; 1 keeper cut, 1 bad take kept). restart vs superseded often swapped (both are cuts)."
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Is a candidate filler / false-start word (found by regex) one the editor would cut, in context",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {window: '<3 words before> [[candidate]] <3 words after>'}",
+  "questions": {
+    "cut": {
+      "type": "noul",
+      "instructions": "In `window`, a talking-head ad transcript, the words inside [[ ]] are filler or a false start that a tight ad edit would remove (um, uh, a stutter, a repeated word or phrase, a cut-off word fragment, a verbal tic). Words that carry meaning or grammar (\"so\" joining two clauses, \"like\" as a verb or comparison, a deliberate repetition for emphasis) are NOT filler.",
+      "criteria": {
+        "true": "Removing the [[ ]] words leaves the sentence reading naturally and loses no meaning.",
+        "false": "The [[ ]] words are needed for meaning, grammar or deliberate emphasis."
+      }
+    }
+  },
+  "thresholds": {"cut": {"yes": 0.7, "no": 0.3}}
+}

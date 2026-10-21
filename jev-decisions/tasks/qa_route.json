@@ -1,0 +1,41 @@
+{
+  "description": "Route a failed pipeline gate / QA check to the right fixer (pass/fail itself stays in code)",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {gate, check, detail: [lines], try, max_tries} for ONE failed check from ads/<ad>/gates.json or VERIFY.md.",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "A deterministic check on a video edit failed; `detail` says why. Who should fix it?",
+      "criteria": {
+        "video-ops": {
+          "what": "Mechanical fix: re-encode or re-export (resolution, fps, codec, duration), loudness/true-peak normalisation, re-run a script, render or transcription step, missing or wrong file path.",
+          "examples": ["1080x1080 expected 1080x1920", "-11.2 LUFS, TP -0.4 dBTP", "file not found", "transcribe step crashed"]
+        },
+        "video-fixer": {
+          "what": "Targeted edit fix: a caption covering the face, a pause longer than the limit, a caption word or wrap, lip-sync drift on a cut, a flash frame, a banned asset/SFX/grade that must be swapped out, a lint error in an existing composition.",
+          "examples": ["caption 'X' 14% over the face at 3.2s", "pause 0.52s at 7.1s", "sync drift -8 f", "banned asset lo-fi-02.mp3", "2 errors in hyperframes check"]
+        },
+        "video-builder": {
+          "what": "The fix needs a layout or design change: captions can't clear the face without moving the caption zone, a graphic doesn't fit the frame, a composition must be restructured.",
+          "examples": ["caption lines over the face on 9 of 13 lines", "card overflows frame at every beat"]
+        },
+        "rerun": {
+          "what": "Likely a flaky or inconclusive measurement rather than a real problem: too few confident windows, motion-heavy section the method can't read, timeout.",
+          "examples": ["sync: 1/6 confident windows", "inconclusive_motion", "timed out"]
+        },
+        "escalate_drew": {
+          "what": "Needs Drew: the same gate keeps failing (try equals max_tries), or the failure conflicts with the brief or a client rule.",
+          "examples": ["try 3/3", "brief says no SFX but client asked for SFX"]
+        }
+      }
+    },
+    "real_problem": {
+      "type": "noul",
+      "instructions": "The failure in `detail` describes a real defect a viewer could notice (not a flaky or inconclusive measurement)."
+    }
+  },
+  "thresholds": {
+    "route": {"min_confidence": 0.6},
+    "real_problem": {"yes": 0.7, "no": 0.3}
+  }
+}

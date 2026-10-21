@@ -1,0 +1,62 @@
+{
+  "description": "Classify who owns a domain that shows up in the agency's tracked search results and AI answers (competitor type for share-of-voice)",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {domain, pages: [{title, description}] (up to 6, every place we saw it)}. Used by SEO-AEO/research/share-of-voice-*/classify.py after a known-domain lookup.",
+  "questions": {
+    "owner": {
+      "type": "choice",
+      "instructions": "What kind of business owns `domain`? `pages` are every result we have seen from this domain in Google and AI answers. Judge the owner of the website, not the topic of its blog posts: a software or agency company's blog post still belongs to that company. Only pick publisher_education if nothing suggests the site sells a service or product.",
+      "criteria": {
+        "ugc_agency": {
+          "what": "A company whose main offer is making UGC or creator-style video ads for brands, done for you (agency or studio)",
+          "not_for": "self-serve creator marketplaces or software; general marketing agencies that list UGC as one service among many",
+          "examples": "theugc.agency, inbeat.agency, ugcfactory.io, brighterclick.com"
+        },
+        "ugc_marketplace": {
+          "what": "A self-serve platform or marketplace where brands find, hire or manage UGC creators or influencers, or a creator-management/UGC software product",
+          "not_for": "general freelance sites; AI tools that generate fake creators",
+          "examples": "billo.app, insense.pro, joinbrands.com, collabstr.com, influee.co, cohley.com, northwind.app"
+        },
+        "ai_ugc_tool": {
+          "what": "Software that generates AI avatar or AI UGC-style videos, or AI ad-creative generators",
+          "examples": "arcads.ai, creatify.ai, zeely.ai, heygen.com"
+        },
+        "marketing_agency": {
+          "what": "A general digital, performance, paid-social or influencer marketing agency or consultant; UGC is at most one of its services",
+          "examples": "darkroomagency.com, hustlermarketing.com, quimbydigital.com, theinfluenceagency.com"
+        },
+        "ad_software": {
+          "what": "Software for advertisers other than UGC: ad analytics, ad libraries/spy tools, creative testing, attribution, video editors, e-commerce or reviews platforms",
+          "examples": "segwise.ai, adlibrary.com, funnel.io, shopify.com, yotpo.com, playplay.com"
+        },
+        "ad_platform_official": {
+          "what": "The ad platform itself or its official help/business pages",
+          "examples": "facebook.com/business, tiktok.com/business, ads.google.com, advertising.amazon.com"
+        },
+        "social_forum_video": {
+          "what": "A user-posted page on a forum, social network or video site",
+          "examples": "reddit.com, quora.com, youtube.com, instagram.com, tiktok.com/@user, pinterest.com, linkedin.com posts, facebook.com groups"
+        },
+        "freelance_jobs": {
+          "what": "Freelance, gig or casting/job sites",
+          "examples": "upwork.com, fiverr.com, backstage.com, indeed.com"
+        },
+        "publisher_education": {
+          "what": "Media, news, education or independent blogs that do not sell a marketing service or tool",
+          "examples": "forbes.com, digitalmarketinginstitute.com, hubspot-style content sites with no UGC service, wikipedia.org"
+        },
+        "templates_store": {
+          "what": "Template or digital-download stores",
+          "examples": "etsy.com, canva.com templates, gumroad.com"
+        },
+        "other": "Anything that fits none of the above"
+      }
+    }
+  },
+  "thresholds": {
+    "owner": {
+      "min_confidence": 0.8
+    }
+  },
+  "calibration": "2026-10-26, 59 hand-labelled domains from Google top 10s: 76% overall, 91% at >=0.8 (54% decided alone). Main miss: company blogs read as independent publishers. Run a known-domain lookup first; send review items to Claude."
+}

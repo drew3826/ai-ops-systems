@@ -1,0 +1,20 @@
+{
+  "description": "Pick which company-search result (if any) is the company behind a lead signal",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {lead: {company, signal, why_now, person_title, source_link}, candidates: {candidate_1: {...}, candidate_2: {...}, candidate_3: {...}}}. Missing candidates are simply absent.",
+  "questions": {
+    "match": {
+      "type": "choice",
+      "instructions": "`lead` is a buying signal about a company. `candidates` are results from a company-name search. Which candidate is the same company as the one in `lead`? Judge by name, domain, industry and location fitting the signal; a similar name in a different industry is not a match.",
+      "criteria": {
+        "candidate_1": "`candidates.candidate_1` is the company in `lead`",
+        "candidate_2": "`candidates.candidate_2` is the company in `lead`",
+        "candidate_3": "`candidates.candidate_3` is the company in `lead`",
+        "none_match": "None of the candidates is the company in `lead` (wrong industry, wrong business, or the lead names a person rather than a company we can identify)"
+      }
+    }
+  },
+  "thresholds": {
+    "match": {"min_confidence": 0.75}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "description": "Weekly buying-signals pre-review: is this candidate a real Meridian Growth Studio buyer, which segment, what kind of post",
+  "model": "jev-1.13.0",
+  "state_hint": "One candidate from leads/monitor/runs/<date>/candidates.json as JSON, with kind = company signal | intent post | engager | new leader.",
+  "state_fields": [
+    "kind",
+    "signal_type",
+    "company",
+    "domain",
+    "signal",
+    "why_now",
+    "known_account",
+    "active_ads",
+    "platform",
+    "author",
+    "text",
+    "query",
+    "subreddit",
+    "name",
+    "headline",
+    "how",
+    "post_author"
+  ],
+  "questions": {
+    "keep": {
+      "type": "noul",
+      "instructions": "Meridian Growth Studio sells UGC video ads to US brands, apps and service businesses. This candidate is worth adding to the outreach sheet as a likely buyer of UGC / ad creative right now.",
+      "criteria": {
+        "true": "A US (or clearly US-selling) brand, app or service business that is scaling or starting Meta ads, hiring creative roles (UGC creator, video editor, creative strategist, media buyer, content creator), publicly asking for UGC / ad creative / a video editor / an agency; or a founder or marketing leader at such a brand engaging with UGC/creative posts; or a new CMO / head of growth / VP ecommerce at a consumer brand; or a consumer/app company that just raised.",
+        "false": "A seller (UGC creator, editor, agency or freelancer promoting themselves), recruiter or staffing firm, ad holding company or large agency, university, sports team, media company, short-drama/novel app, persona or advertorial page, mega-brand (Temu, Clinique, Abercrombie, Planet Fitness and similar), B2B enterprise tech, a thought-leadership post not asking for anything, a creator gig on a pay-per-view app, or a business outside the US market."
+      }
+    },
+    "entity": {
+      "type": "choice",
+      "instructions": "What kind of organisation or person is behind this candidate?",
+      "criteria": {
+        "consumer_brand": "A product brand selling to consumers (DTC, ecommerce, CPG, beauty, food, apparel, pet\u2026)",
+        "consumer_app_or_saas": "An app or software company (consumer app, SMB SaaS)",
+        "service_business": "A local or professional service business (clinic, home services, coaching, finance, real estate\u2026)",
+        "seller": "A UGC creator, video editor, freelancer or marketing agency promoting their own services",
+        "recruiter_or_staffing": "A recruiter, staffing or hiring platform posting jobs for others",
+        "big_agency_or_institution": "Ad holding company, large agency, university, sports team or media company",
+        "drama_app_or_advertorial": "Short-drama or novel app, persona page, advertorial or affiliate page",
+        "mega_brand": "A household-name global brand with in-house creative at huge scale",
+        "b2b_enterprise": "B2B enterprise tech or industrial company",
+        "unclear_individual": "A person whose company or role can't be told from the text"
+      }
+    },
+    "us_market": {
+      "type": "noul",
+      "instructions": "The company or person is US-based or clearly sells to US customers."
+    },
+    "asking_for_creative": {
+      "type": "noul",
+      "instructions": "The candidate shows a current need for ad creative: asking for UGC, ad creative, a video editor or an agency; hiring a creative/ads role; or starting or scaling paid social ads."
+    },
+    "post_type": {
+      "type": "choice",
+      "instructions": "If this is a post, what is the author doing in it? (For non-posts, answer not_a_post.)",
+      "criteria": {
+        "buyer_asking": "The author or their company is looking to hire or buy UGC, ad creative, video editing or an agency",
+        "seller_promoting": "The author is promoting their own creative, UGC, editing or agency services",
+        "recruiter": "A third-party recruiter or job board posting a role for someone else",
+        "thought_leadership": "Commentary, tips or opinions, not asking for anything",
+        "other": "Anything else",
+        "not_a_post": "This candidate is not a post"
+      }
+    },
+    "segment": {
+      "type": "choice",
+      "instructions": "Which Meridian Growth Studio segment does this business fall in?",
+      "criteria": {
+        "Ecom / DTC": "Physical consumer products sold online or in retail",
+        "App / SaaS": "Apps and software",
+        "Services & other": "Service businesses and anything else that could still buy UGC",
+        "Not a fit": "Not a business that would buy UGC ads"
+      }
+    }
+  },
+  "thresholds": {
+    "keep": {
+      "yes": 0.5,
+      "no": 0.15
+    }
+  },
+  "calibration": "2026-10-08 run, 406 items / 58 kept: keep<=0.15 auto-drops 142 (35%) and loses 1 keep; keep>=0.8 is rare (2 items). post_type 78% (89% at conf>=0.9); segment 74% (97% at conf>=0.9). Jev never auto-keeps."
+}

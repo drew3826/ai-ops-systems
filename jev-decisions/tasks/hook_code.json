@@ -1,0 +1,48 @@
+{
+  "description": "UGC study codebook: hook type of an ad from its first spoken line (or ad copy), plus advertiser vertical",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {first_line, ad_copy (<=400 chars), page}. Codebook: Research/ugc-longevity-study/RUNBOOK.md section 2.",
+  "state_fields": [
+    "first_line",
+    "ad_copy",
+    "page"
+  ],
+  "questions": {
+    "hook": {
+      "type": "choice",
+      "instructions": "Code the hook of this ad from `first_line` (its first spoken line; if there is no speech it is the start of the ad copy). Judge only how the ad opens.",
+      "criteria": {
+        "EDU": "Education or FAQ: opens by teaching something or answering a common question",
+        "OFFER": "Offer or price: opens with a deal, discount, price, free trial or giveaway",
+        "STORY": "Personal story or testimonial: the speaker opens with their own experience",
+        "CALL": "Call-out or qualifier: opens by naming who the ad is for (\"If you're a\u2026\", \"Homeowners in\u2026\")",
+        "CLAIM": "Bold claim or number: opens with a big promise, result or statistic",
+        "CONTRA": "Contrarian, warning or secret: \"Stop doing\u2026\", \"Nobody tells you\u2026\", \"The truth about\u2026\"",
+        "POV": "Skit, POV or scenario: acts out a situation (\"POV: you just\u2026\", a dialogue)",
+        "PRODUCT": "Product intro or feature: opens by presenting the product or a feature",
+        "BRAND": "Brand statement: opens with the brand's name, mission or slogan",
+        "NONE": "No verbal hook: music only, song lyrics, or no meaningful words"
+      }
+    },
+    "vertical": {
+      "type": "choice",
+      "instructions": "What kind of advertiser is `page`, judging by the ad?",
+      "criteria": {
+        "dtc": "A physical consumer product brand selling direct to consumers",
+        "info": "Info products, courses, coaching or business opportunities",
+        "apps": "Apps or software",
+        "local": "Local or home services (clinics, roofing, real estate, legal\u2026)",
+        "fin": "Financial services (mortgages, loans, insurance, credit, investing)"
+      }
+    }
+  },
+  "thresholds": {
+    "hook": {
+      "min_confidence": 0.6
+    },
+    "vertical": {
+      "min_confidence": 0.6
+    }
+  },
+  "calibration": "2026-10-21 vs 365 hand-coded creatives (one coder): hook 62% overall (65% speech, 55% copy; 82% at conf>=0.9, 39% of ads). Confusions: CALL/CONTRA, EDU/CLAIM, BRAND/CLAIM. Use as the second coder (RUNBOOK 3.4), not a replacement. vertical: DTC vs non-DTC 97%, 5-way 79%."
+}

@@ -1,0 +1,50 @@
+{
+  "description": "Per spoken beat: proof B-roll, illustrative B-roll, or stay on the speaker (ad-editing-base section 6-7)",
+  "model": "jev-1.13.0",
+  "state_hint": "JSON {line, client, category: Services|High-ticket|Ecommerce|SaaS, assets: one-line summary of the B-roll available}",
+  "state_fields": [
+    "line",
+    "client",
+    "category",
+    "assets"
+  ],
+  "questions": {
+    "broll": {
+      "type": "choice",
+      "instructions": "In a talking-head ad for `client`, what should be on screen while the speaker says `line`?",
+      "criteria": {
+        "proof": {
+          "what": "Real footage that proves the line: the actual product in use, the real place, people, work, screen or result the line talks about.",
+          "not_for": "Mood, metaphors or general ideas."
+        },
+        "illustrative": {
+          "what": "B-roll that shows the idea or mood of the line (a feeling, a problem, a concept, a lifestyle) without claiming anything factual about this client.",
+          "not_for": "Lines about the client's real product, results or people."
+        },
+        "none": {
+          "what": "Stay on the speaker: the line is a personal statement, a hook, a question to the viewer, an emotional moment, or there is nothing concrete to show.",
+          "not_for": "Lines naming something visual the viewer would want to see."
+        }
+      }
+    },
+    "ai_allowed": {
+      "type": "noul",
+      "instructions": "An AI-generated clip would be acceptable for `line` under these rules: AI only for mood or concept shots; never for the real product, real results, dashboards, reviews, testimonials, before/after, credentials or real customers."
+    },
+    "claims_proof": {
+      "type": "noul",
+      "instructions": "`line` states something factual about the client (what the product does, a result, a feature, a real person or place) that footage could prove."
+    }
+  },
+  "thresholds": {
+    "broll": {
+      "min_confidence": 0.6
+    },
+    "ai_allowed": {
+      "yes": 0.8,
+      "no": 0.3
+    }
+  },
+  "calibration": "2026-10-21 on 246 beats from 10 kits: NOT ADOPTED. cut-away vs stay-on-speaker 54% (68% at conf>=0.6, 43% of beats); proof vs illustrative 69%. Pacing/taste call: Opus keeps it.",
+  "status": "not adopted"
+}
