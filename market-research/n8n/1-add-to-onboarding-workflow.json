@@ -1,0 +1,335 @@
+{
+ "nodes": [
+  {
+   "parameters": {
+    "operation": "create",
+    "base": {
+     "__rl": true,
+     "mode": "list",
+     "value": "appXXXXXXXXXXXXXX",
+     "cachedResultName": "Agency hub base"
+    },
+    "table": {
+     "__rl": true,
+     "mode": "list",
+     "value": "tblXXXXXXXXXXRESEARCHBRIEFS",
+     "cachedResultName": "Research Briefs"
+    },
+    "columns": {
+     "value": {
+      "Brief Name": "={{ $('Webhook').item.json.body.company_name }} \u2013 Market Proof",
+      "Status": "Requested",
+      "Client": "={{ [($('Search records').first().json.fields ?? $('Search records').first().json)['Client'][0]] }}",
+      "Intake": "={{ [$('Create a record in Client Onboarding Intake').first().json.id] }}"
+     },
+     "schema": [
+      {
+       "id": "Brief Name",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Brief Name",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Status",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Status",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Client",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Client",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Intake",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Intake",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      }
+     ],
+     "mappingMode": "defineBelow",
+     "matchingColumns": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {
+     "typecast": true
+    }
+   },
+   "id": "ae69f693-1135-4359-b8e5-682ec7a567f2",
+   "name": "Create Research Brief",
+   "type": "n8n-nodes-base.airtable",
+   "typeVersion": 2.2,
+   "position": [
+    1984,
+    0
+   ],
+   "credentials": {
+    "airtableTokenApi": {
+     "id": "AIRTABLE_CREDENTIAL_ID",
+     "name": "Airtable Personal Access Token account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "amount": 90,
+    "unit": "minutes"
+   },
+   "id": "33d74fcf-c714-46cd-8e5f-8e38d8933d70",
+   "name": "Wait 90 min (fallback)",
+   "webhookId": "799a6fce-ff3e-45d4-a1e3-aa298b0ee433",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    2208,
+    240
+   ]
+  },
+  {
+   "parameters": {
+    "base": {
+     "__rl": true,
+     "mode": "list",
+     "value": "appXXXXXXXXXXXXXX",
+     "cachedResultName": "Agency hub base"
+    },
+    "table": {
+     "__rl": true,
+     "mode": "list",
+     "value": "tblXXXXXXXXXXRESEARCHBRIEFS",
+     "cachedResultName": "Research Briefs"
+    },
+    "id": "={{ $('Create Research Brief').first().json.id }}",
+    "options": {}
+   },
+   "id": "772542da-fdfb-4c85-8332-d16801d70b93",
+   "name": "Get Research Brief",
+   "type": "n8n-nodes-base.airtable",
+   "typeVersion": 2.2,
+   "position": [
+    2432,
+    240
+   ],
+   "credentials": {
+    "airtableTokenApi": {
+     "id": "AIRTABLE_CREDENTIAL_ID",
+     "name": "Airtable Personal Access Token account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 3
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "a133ea71-02f7-4284-bd83-a8e4d42a0713",
+       "leftValue": "={{ ($json.fields ?? $json)['Work Order Posted'] === true }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "dda2114b-c501-42a1-ad71-025545408bda",
+   "name": "Work order already posted?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.3,
+   "position": [
+    2656,
+    240
+   ]
+  },
+  {
+   "parameters": {
+    "select": "channel",
+    "channelId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "C_COPY_CHANNEL_ID",
+     "cachedResultName": "client-copy"
+    },
+    "text": "=<@U_COPY_LEAD_ID> \u2014 {{ $('Webhook').item.json.body.company_name }} just completed their onboarding questionnaire.\n\nPut together a copywriting brief for <@U_WRITER_1_ID> and <@U_WRITER_2_ID>. let us know if you have any questions on this. We will be using the frameowrk you should have in your memory now for creating these\n\nMarket Proof: unavailable for this client (research didn't finish). Run your framework as before and write \"6b: unavailable\" in the brief.",
+    "otherOptions": {}
+   },
+   "id": "851b3e04-a970-4757-b1d0-d3cc96c8b356",
+   "name": "Post Work Order (fallback, no research)",
+   "webhookId": "c2137ead-56f2-49c3-a9ad-4eae0ed87981",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.5,
+   "position": [
+    2880,
+    320
+   ],
+   "credentials": {
+    "slackApi": {
+     "id": "SLACK_CREDENTIAL_ID_COPY_BOT",
+     "name": "Slack bot (copy channel)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "base": {
+     "__rl": true,
+     "mode": "list",
+     "value": "appXXXXXXXXXXXXXX",
+     "cachedResultName": "Agency hub base"
+    },
+    "table": {
+     "__rl": true,
+     "mode": "list",
+     "value": "tblXXXXXXXXXXRESEARCHBRIEFS",
+     "cachedResultName": "Research Briefs"
+    },
+    "columns": {
+     "value": {
+      "id": "={{ $('Create Research Brief').first().json.id }}",
+      "Work Order Posted": true
+     },
+     "schema": [
+      {
+       "id": "id",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "id",
+       "defaultMatch": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Work Order Posted",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Work Order Posted",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      }
+     ],
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {
+     "typecast": true
+    }
+   },
+   "id": "0f4cb356-2bcd-43c7-88d8-04f2146fb14b",
+   "name": "Mark Work Order Posted (fallback)",
+   "type": "n8n-nodes-base.airtable",
+   "typeVersion": 2.2,
+   "position": [
+    3104,
+    320
+   ],
+   "credentials": {
+    "airtableTokenApi": {
+     "id": "AIRTABLE_CREDENTIAL_ID",
+     "name": "Airtable Personal Access Token account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Create Research Brief": {
+   "main": [
+    [
+     {
+      "node": "Wait 90 min (fallback)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait 90 min (fallback)": {
+   "main": [
+    [
+     {
+      "node": "Get Research Brief",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Research Brief": {
+   "main": [
+    [
+     {
+      "node": "Work order already posted?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work order already posted?": {
+   "main": [
+    [],
+    [
+     {
+      "node": "Post Work Order (fallback, no research)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Work Order (fallback, no research)": {
+   "main": [
+    [
+     {
+      "node": "Mark Work Order Posted (fallback)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {}
+}

@@ -1,0 +1,6 @@
+{
+  "n8n_callback_url": "https://n8n.example.test/webhook/market-proof-callback",
+  "gdoc_reader_url": "https://script.example.test/macros/s/SCRIPT_ID_PLACEHOLDER/exec",
+  "private_page_base": "https://pages.example.test/",
+  "dry_run": true
+}

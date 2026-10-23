@@ -1,0 +1,138 @@
+[
+ {
+  "ad_id": "1000000000001",
+  "page_id": "5001",
+  "page_name": "Summit Strength Club",
+  "page_categories": [
+   "Gym/Physical Fitness Center"
+  ],
+  "start": "2026-05-18",
+  "days_live": 212,
+  "collation_count": 1,
+  "platforms": [
+   "FACEBOOK",
+   "INSTAGRAM"
+  ],
+  "body": "Three-day free pass. No contract.",
+  "title": "Try us free",
+  "link_url": "https://summitstrengthclub.example.test/offer",
+  "cta": "Learn More",
+  "video_hd": "https://cdn.example.test/1000000000001_hd.mp4",
+  "video_sd": "https://cdn.example.test/1000000000001_sd.mp4",
+  "thumb": "https://cdn.example.test/1000000000001.jpg",
+  "library_url": "https://www.facebook.com/ads/library/?id=1000000000001",
+  "queries": [
+   "gym membership"
+  ],
+  "relation": "Direct competitor"
+ },
+ {
+  "ad_id": "1000000000004",
+  "page_id": "5002",
+  "page_name": "Pulse Home Fitness",
+  "page_categories": [
+   "Gym/Physical Fitness Center"
+  ],
+  "start": "2026-08-07",
+  "days_live": 131,
+  "collation_count": 1,
+  "platforms": [
+   "FACEBOOK",
+   "INSTAGRAM"
+  ],
+  "body": "Train at home in 20 minutes.",
+  "title": "20-minute workouts",
+  "link_url": "https://pulsehomefitness.example.test/offer",
+  "cta": "Learn More",
+  "video_hd": "https://cdn.example.test/1000000000004_hd.mp4",
+  "video_sd": "https://cdn.example.test/1000000000004_sd.mp4",
+  "thumb": "https://cdn.example.test/1000000000004.jpg",
+  "library_url": "https://www.facebook.com/ads/library/?id=1000000000004",
+  "queries": [
+   "home workout program"
+  ],
+  "relation": "Adjacent market"
+ },
+ {
+  "ad_id": "1000000000006",
+  "page_id": "5005",
+  "page_name": "Lumen Studio Pilates",
+  "page_categories": [
+   "Pilates Studio"
+  ],
+  "start": "2026-09-19",
+  "days_live": 88,
+  "collation_count": 1,
+  "platforms": [
+   "FACEBOOK",
+   "INSTAGRAM"
+  ],
+  "body": "Small-group classes, real coaching.",
+  "title": "Pilates that sticks",
+  "link_url": "https://lumenstudiopilates.example.test/offer",
+  "cta": "Book Now",
+  "video_hd": "https://cdn.example.test/1000000000006_hd.mp4",
+  "video_sd": "https://cdn.example.test/1000000000006_sd.mp4",
+  "thumb": "https://cdn.example.test/1000000000006.jpg",
+  "library_url": "https://www.facebook.com/ads/library/?id=1000000000006",
+  "queries": [
+   "home workout program"
+  ],
+  "relation": "Adjacent market"
+ },
+ {
+  "ad_id": "1000000000002",
+  "page_id": "5002",
+  "page_name": "Pulse Home Fitness",
+  "page_categories": [
+   "Gym/Physical Fitness Center"
+  ],
+  "start": "2026-10-13",
+  "days_live": 64,
+  "collation_count": 1,
+  "platforms": [
+   "FACEBOOK",
+   "INSTAGRAM"
+  ],
+  "body": "Why your workouts stall after week three.",
+  "title": "The week-three problem",
+  "link_url": "https://pulsehomefitness.example.test/offer",
+  "cta": "Learn More",
+  "video_hd": "https://cdn.example.test/1000000000002_hd.mp4",
+  "video_sd": "https://cdn.example.test/1000000000002_sd.mp4",
+  "thumb": "https://cdn.example.test/1000000000002.jpg",
+  "library_url": "https://www.facebook.com/ads/library/?id=1000000000002",
+  "queries": [
+   "gym membership",
+   "home workout program"
+  ],
+  "relation": "Direct competitor"
+ },
+ {
+  "ad_id": "1000000000003",
+  "page_id": "5003",
+  "page_name": "Harbor Yoga Collective",
+  "page_categories": [
+   "Gym/Physical Fitness Center"
+  ],
+  "start": "2026-12-07",
+  "days_live": 9,
+  "collation_count": 1,
+  "platforms": [
+   "FACEBOOK",
+   "INSTAGRAM"
+  ],
+  "body": "New members: first month half off.",
+  "title": "Half off month one",
+  "link_url": "https://harboryogacollective.example.test/offer",
+  "cta": "Sign Up",
+  "video_hd": "https://cdn.example.test/1000000000003_hd.mp4",
+  "video_sd": "https://cdn.example.test/1000000000003_sd.mp4",
+  "thumb": "https://cdn.example.test/1000000000003.jpg",
+  "library_url": "https://www.facebook.com/ads/library/?id=1000000000003",
+  "queries": [
+   "gym membership"
+  ],
+  "relation": "Direct competitor"
+ }
+]

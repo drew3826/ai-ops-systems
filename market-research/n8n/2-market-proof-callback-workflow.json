@@ -1,0 +1,483 @@
+{
+ "name": "Market Proof \u2013 Claude callback",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "market-proof-callback",
+    "options": {}
+   },
+   "id": "80685045-a0a2-4ec9-8a12-8bd4b2cb7d63",
+   "name": "Claude callback",
+   "webhookId": "dc9f0a0a-29be-474e-a90d-e9698d983b11",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 3
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "ecaca735-3c02-43be-9db9-105696b75531",
+       "leftValue": "={{ $('Claude callback').item.json.body.type }}",
+       "rightValue": "work_order",
+       "operator": {
+        "type": "string",
+        "operation": "equals",
+        "name": "filter.operator.equals"
+       }
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "e125da67-0b97-4b39-a090-e09b7676392c",
+   "name": "Research done?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.3,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 3
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "afd57689-af89-429f-90bf-3b2df127eedf",
+       "leftValue": "={{ $('Claude callback').item.json.body.work_order_posted }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "09799d26-57ae-4c7e-a120-044324223270",
+   "name": "Work order already posted?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.3,
+   "position": [
+    440,
+    -120
+   ]
+  },
+  {
+   "parameters": {
+    "select": "channel",
+    "channelId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "C_COPY_CHANNEL_ID",
+     "cachedResultName": "client-copy"
+    },
+    "text": "=<@U_COPY_LEAD_ID> \u2014 {{ $('Claude callback').item.json.body.client_name }} just completed their onboarding questionnaire.\n\nPut together a copywriting brief for <@U_WRITER_1_ID> and <@U_WRITER_2_ID>. let us know if you have any questions on this. We will be using the frameowrk you should have in your memory now for creating these\n\n{{ $('Claude callback').item.json.body.url ? 'Market Proof (section 6b): ' + $('Claude callback').item.json.body.url + '\\nIt is also in Airtable \u2192 Research Briefs. Follow the \"Copy Brief \u2014 Market Proof handoff (section 6b)\" prompt.' : 'Market Proof: unavailable for this client. Run your framework as before and write \"6b: unavailable\" in the brief.' }}\n\nWhen your brief is done, in this order:\n1. Deliver the copy brief as a Google Doc, with the visual brief link at the top: \"Visual brief (reference videos, shot lists, edit goals): {{ $('Claude callback').item.json.body.url || 'unavailable' }}\"\n2. Create one Concepts row per ad\n3. Paste the Google Doc link into Clients \u2192 Copy Brief. That sends the visual brief to the writers.",
+    "otherOptions": {}
+   },
+   "id": "774bbf4f-0546-4516-8564-b39604d1c902",
+   "name": "Post Work Order + research",
+   "webhookId": "eb436fcd-c5c1-47ac-b824-c3fc2fb26865",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.5,
+   "position": [
+    660,
+    -40
+   ],
+   "credentials": {
+    "slackApi": {
+     "id": "SLACK_CREDENTIAL_ID_COPY_BOT",
+     "name": "Slack bot (copy channel)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "select": "channel",
+    "channelId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "C_COPY_CHANNEL_ID",
+     "cachedResultName": "client-copy"
+    },
+    "text": "=<@U_COPY_LEAD_ID> Market research for {{ $('Claude callback').item.json.body.client_name }} just finished: {{ $('Claude callback').item.json.body.url }}\nIf you haven't finished the copy brief yet, add section 6b from it (see the \"Copy Brief \u2014 Market Proof handoff (section 6b)\" prompt).\nPut this link at the top of your Google Doc as the visual brief link.",
+    "otherOptions": {}
+   },
+   "id": "c9f38ded-e1c0-4c4d-8fea-9af48fabd9f9",
+   "name": "Research ready (late)",
+   "webhookId": "6bf9b227-8a0c-477c-80fd-9e4b11c10055",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.5,
+   "position": [
+    660,
+    -200
+   ],
+   "credentials": {
+    "slackApi": {
+     "id": "SLACK_CREDENTIAL_ID_COPY_BOT",
+     "name": "Slack bot (copy channel)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "base": {
+     "__rl": true,
+     "mode": "list",
+     "value": "appXXXXXXXXXXXXXX",
+     "cachedResultName": "Agency hub base"
+    },
+    "table": {
+     "__rl": true,
+     "mode": "list",
+     "value": "tblXXXXXXXXXXRESEARCHBRIEFS",
+     "cachedResultName": "Research Briefs"
+    },
+    "columns": {
+     "value": {
+      "id": "={{ $('Claude callback').item.json.body.brief_record_id }}",
+      "Work Order Posted": true
+     },
+     "schema": [
+      {
+       "id": "id",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "id",
+       "defaultMatch": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Work Order Posted",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Work Order Posted",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      }
+     ],
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {
+     "typecast": true
+    }
+   },
+   "id": "3d8594a3-241e-42e9-b902-77b0188d0505",
+   "name": "Mark Work Order Posted",
+   "type": "n8n-nodes-base.airtable",
+   "typeVersion": 2.2,
+   "position": [
+    880,
+    -40
+   ],
+   "credentials": {
+    "airtableTokenApi": {
+     "id": "AIRTABLE_CREDENTIAL_ID",
+     "name": "Airtable Personal Access Token account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 3
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "d0f4ea31-86f9-4d8a-a186-0b4022ab85ff",
+       "leftValue": "={{ $('Claude callback').item.json.body.type }}",
+       "rightValue": "visual_brief",
+       "operator": {
+        "type": "string",
+        "operation": "equals",
+        "name": "filter.operator.equals"
+       }
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "d7425519-b6ca-4362-8963-295b3c444908",
+   "name": "Visual brief done?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.3,
+   "position": [
+    440,
+    140
+   ]
+  },
+  {
+   "parameters": {
+    "select": "channel",
+    "channelId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "C_COPY_CHANNEL_ID",
+     "cachedResultName": "client-copy"
+    },
+    "text": "=<@U_WRITER_1_ID> <@U_WRITER_2_ID> Briefs for {{ $('Claude callback').item.json.body.client_name }} are ready.\n\u2022 Copy brief (copy lead): {{ $('Claude callback').item.json.body.copy_brief || 'see the copy lead\\'s message' }}\n\u2022 Visual brief (reference videos, the format, shot list and edit goals for each ad): {{ $('Claude callback').item.json.body.url }}\nWrite the scripts from both.",
+    "otherOptions": {}
+   },
+   "id": "c1f71e44-a774-482b-8d22-f9b3b36c4cb3",
+   "name": "Post Visual Brief to writers",
+   "webhookId": "edc8c97a-a65a-4637-a028-824c57e9ef29",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.5,
+   "position": [
+    660,
+    100
+   ],
+   "credentials": {
+    "slackApi": {
+     "id": "SLACK_CREDENTIAL_ID_COPY_BOT",
+     "name": "Slack bot (copy channel)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "base": {
+     "__rl": true,
+     "mode": "list",
+     "value": "appXXXXXXXXXXXXXX",
+     "cachedResultName": "Agency hub base"
+    },
+    "table": {
+     "__rl": true,
+     "mode": "list",
+     "value": "tblXXXXXXXXXXRESEARCHBRIEFS",
+     "cachedResultName": "Research Briefs"
+    },
+    "columns": {
+     "value": {
+      "id": "={{ $('Claude callback').item.json.body.brief_record_id }}",
+      "Visual Brief Sent": true,
+      "Status": "Visual Brief Sent"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "id",
+       "defaultMatch": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Visual Brief Sent",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Visual Brief Sent",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "Status",
+       "type": "string",
+       "display": true,
+       "removed": false,
+       "readOnly": false,
+       "required": false,
+       "displayName": "Status",
+       "defaultMatch": false,
+       "canBeUsedToMatch": true
+      }
+     ],
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": false
+    },
+    "options": {
+     "typecast": true
+    }
+   },
+   "id": "deab52bf-d0f8-42bc-af68-f4b631de9ee3",
+   "name": "Mark Visual Brief Sent",
+   "type": "n8n-nodes-base.airtable",
+   "typeVersion": 2.2,
+   "position": [
+    880,
+    100
+   ],
+   "credentials": {
+    "airtableTokenApi": {
+     "id": "AIRTABLE_CREDENTIAL_ID",
+     "name": "Airtable Personal Access Token account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "select": "channel",
+    "channelId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "C_ALERT_CHANNEL_ID",
+     "cachedResultName": "onboardingfail"
+    },
+    "text": "=\u26a0\ufe0f Market Proof run failed for {{ $('Claude callback').item.json.body.client_name }}: {{ $('Claude callback').item.json.body.reason }}\nResearch Brief: https://airtable.com/appXXXXXXXXXXXXXX/tblXXXXXXXXXXRESEARCHBRIEFS/{{ $('Claude callback').item.json.body.brief_record_id }}",
+    "otherOptions": {}
+   },
+   "id": "83352e37-7635-4abf-8351-72fc8e46d64d",
+   "name": "Alert: research failed",
+   "webhookId": "a700ecd4-fee4-4993-bc3a-efad61bbf23d",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.5,
+   "position": [
+    660,
+    260
+   ],
+   "credentials": {
+    "slackApi": {
+     "id": "SLACK_CREDENTIAL_ID_ALERT_BOT",
+     "name": "Slack bot (alerts)"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Claude callback": {
+   "main": [
+    [
+     {
+      "node": "Research done?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Research done?": {
+   "main": [
+    [
+     {
+      "node": "Work order already posted?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Visual brief done?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work order already posted?": {
+   "main": [
+    [
+     {
+      "node": "Research ready (late)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Post Work Order + research",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Work Order + research": {
+   "main": [
+    [
+     {
+      "node": "Mark Work Order Posted",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Visual brief done?": {
+   "main": [
+    [
+     {
+      "node": "Post Visual Brief to writers",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Alert: research failed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post Visual Brief to writers": {
+   "main": [
+    [
+     {
+      "node": "Mark Visual Brief Sent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

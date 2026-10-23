@@ -1,0 +1,28 @@
+<title>Client Briefs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a simple index of client visual briefs, newest first. */
+:root{--bg:#eef0f2;--panel:#fbfcfc;--ink:#16202a;--muted:#5b6672;--line:#d3d9df;--signal:#c7631a;
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171c;--panel:#1a2128;--ink:#e4e8ec;--muted:#9aa5b0;--line:#2c353e;--signal:#e98a43;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171c;--panel:#1a2128;--ink:#e4e8ec;--muted:#9aa5b0;--line:#2c353e;--signal:#e98a43;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding-inline:clamp(16px,4vw,48px);padding-block:32px 64px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);margin:0}
+.lede{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;text-decoration:none;color:var(--ink)}
+.card:hover,.card:focus-visible{outline:2px solid var(--signal)}
+.card h2{font:700 20px var(--display);margin:0;text-transform:capitalize}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.date,.meta{font:500 12px var(--mono);color:var(--signal)}
+.meta{color:var(--muted)}
+</style>
+<div class="wrap">
+  <header><h1>Client Briefs</h1>
+  <p class="lede">Visual briefs for the writers: reference ads that are working in each client's market, the format for every ad slot, shot lists and edit goals. Read each one alongside the copywriter's copy brief.</p></header>
+  <div class="grid">{{CARDS}}</div>
+</div>
+<script>
+(function(){var h=(location.hash||"").slice(1);if(h&&/^[a-z0-9-]+$/.test(h)&&document.getElementById(h)){location.replace(h+"/index.html")}})();
+</script>
