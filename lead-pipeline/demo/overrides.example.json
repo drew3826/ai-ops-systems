@@ -1,0 +1,7 @@
+{
+  "fix_by_author": {"Casey Morgan": ["Northwind Fitness", "northwind.example.test"]},
+  "domain_by_company": {"Harbor Dental": "harbor.example.test"},
+  "name_by_company": {"Harbor Dental": "Harbor Dental Group"},
+  "drop": [],
+  "search_queries": {"Bluebird Pet Supply": "president of Bluebird Pet Supply"}
+}

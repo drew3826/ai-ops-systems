@@ -1,0 +1,9 @@
+{
+  "post_targets": [
+    {"author": "Casey Morgan", "role": "Chief of Staff", "type": "cos", "company": "Northwind Fitness"}
+  ],
+  "company_targets": [
+    {"company": "Harbor Dental", "role": "Director of Operations", "type": "cos", "source": "gjobs"},
+    {"company": "Bluebird Pet Supply", "role": "(unposted) Ops / revenue leader", "type": "dr", "source": "dr"}
+  ]
+}
