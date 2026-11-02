@@ -1,0 +1,27 @@
+// Production-style config with placeholder ids. For the offline demo use wrangler.demo.jsonc.
+{
+  "name": "funnel-dash",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "account_id": "00000000000000000000000000000000",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "funnel-dash", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Only reachable on the custom domain (behind Cloudflare Access), never workers.dev.
+  "workers_dev": false,
+  "routes": [{ "pattern": "dash.example.test", "custom_domain": true }],
+  // One cron for everything; scheduled() picks the job by time of day:
+  // 10:30 UTC ads daily numbers · 11:00 Meta + GHL · 11:30 Whop · Tue 13:00 weekly engine run · otherwise ads status check.
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "vars": {
+    "GHL_LOCATION_ID": "GHL_LOCATION_ID_PLACEHOLDER",
+    "AIRTABLE_BASE": "appXXXXXXXXXXXXXX",
+    // Cloudflare Access app in front of the host. Login tokens are checked against these.
+    "ACCESS_TEAM_DOMAIN": "your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "ACCESS_AUD_TAG_PLACEHOLDER",
+    // Admin-only actions on /ads (comma-separated Access login emails)
+    "ADMIN_EMAILS": "admin@example.test",
+    // Ads alerts channel. SLACK_BOT_TOKEN is a secret (wrangler secret put).
+    "SLACK_ALERT_CHANNEL": "C00000000"
+  }
+}

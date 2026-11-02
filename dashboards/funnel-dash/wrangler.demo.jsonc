@@ -1,0 +1,10 @@
+// Offline demo config: local D1 only, no Cloudflare login, no cron, no Access.
+// DEV_NO_AUTH=1 makes the worker treat every request as "local dev". Never set it in production.
+{
+  "name": "funnel-dash-demo",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "funnel-demo", "database_id": "local-demo", "migrations_dir": "migrations" }],
+  "workers_dev": false,
+  "vars": { "DEV_NO_AUTH": "1" }
+}

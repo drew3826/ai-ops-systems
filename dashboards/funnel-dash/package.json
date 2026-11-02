@@ -1,0 +1,13 @@
+{
+  "name": "funnel-dash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "demo": "bash ../demo/funnel.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.0"
+  },
+  "description": "Funnel dashboard + bottleneck engine (Cloudflare Worker + D1)"
+}
