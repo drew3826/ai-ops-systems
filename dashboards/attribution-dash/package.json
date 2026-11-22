@@ -1,0 +1,12 @@
+{
+  "name": "attribution-dash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "bash ../demo/attribution.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.0"
+  }
+}

@@ -1,0 +1,13 @@
+// Offline demo config: two local D1 databases (its own, plus a stand-in for the funnel-dash buyers table).
+// DEV_NO_AUTH=1 skips the Cloudflare Access check. Never set it in production.
+{
+  "name": "attribution-demo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "attribution-demo", "database_id": "local-attr", "migrations_dir": "migrations" },
+    { "binding": "FUNNEL", "database_name": "funnel-demo", "database_id": "local-funnel-b" }
+  ],
+  "workers_dev": false,
+  "vars": { "DEV_NO_AUTH": "1", "GHL_LOCATION_ID": "demo_location", "SALES_PIPELINE": "Sales", "HISTORY_START": "2020-01-01T00:00:00Z" }
+}

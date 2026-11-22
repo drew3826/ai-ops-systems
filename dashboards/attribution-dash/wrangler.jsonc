@@ -1,0 +1,25 @@
+// Production-style config with placeholder ids. For the offline demo use wrangler.demo.jsonc.
+{
+  "name": "attribution-dash",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "account_id": "00000000000000000000000000000000",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "attribution", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "migrations", "remote": true },
+    // funnel-dash database, READ ONLY by convention: Whop buyers (whop_buyers) for the Bought column.
+    { "binding": "FUNNEL", "database_name": "funnel-dash", "database_id": "00000000-0000-0000-0000-000000000000", "remote": true }
+  ],
+  // Dashboard behind Cloudflare Access (same Access app as funnel-dash).
+  "routes": [{ "pattern": "attr.example.test", "custom_domain": true }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "GHL_LOCATION_ID": "GHL_LOCATION_ID_PLACEHOLDER",
+    "SALES_PIPELINE": "Sales",
+    "ACCESS_TEAM_DOMAIN": "your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "ACCESS_AUD_TAG_PLACEHOLDER",
+    // Bookings created before this are ignored (the day touch logging went live).
+    "HISTORY_START": "2026-11-22T21:10:00Z"
+  },
+  "workers_dev": false,
+  "preview_urls": false
+}
